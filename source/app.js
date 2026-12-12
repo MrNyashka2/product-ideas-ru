@@ -57,6 +57,15 @@
 
   function pad(n) { return String(n).padStart(3, "0"); }
 
+  function plural(n) {
+    var m = Math.abs(n) % 100;
+    var d = m % 10;
+    if (m > 10 && m < 20) return "идей";
+    if (d === 1) return "идея";
+    if (d >= 2 && d <= 4) return "идеи";
+    return "идей";
+  }
+
   function promptFor(idea) {
     var x = extras[idea.id] || {
       f: "Опиши план проверки спроса и MVP на 4 недели.",
@@ -148,7 +157,7 @@
     var list = visible();
     grid.innerHTML = list.map(cardHTML).join("");
     empty.hidden = list.length !== 0;
-    countEl.textContent = "Найдено: " + list.length;
+    countEl.textContent = list.length + " " + plural(list.length);
     $("favCount").textContent = state.favs.size;
     $("favFilter").setAttribute("aria-pressed", state.favOnly ? "true" : "false");
     Array.prototype.forEach.call(chipsEl.children, function (chip) {
@@ -370,11 +379,24 @@
     render();
   });
 
-  $("random").addEventListener("click", function () {
+  function openRandom() {
     var list = visible();
     if (!list.length) list = ideas;
     openIdea(list[Math.floor(Math.random() * list.length)].id);
-  });
+  }
+
+  $("random").addEventListener("click", openRandom);
+  var heroRandom = $("hero-random");
+  if (heroRandom) heroRandom.addEventListener("click", openRandom);
+  var emptyRandom = $("empty-random");
+  if (emptyRandom) emptyRandom.addEventListener("click", openRandom);
+
+  grid.addEventListener("pointermove", function (e) {
+    var card = e.target.closest(".card");
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+  }, { passive: true });
 
   $("reset").addEventListener("click", function () {
     state.q = "";
