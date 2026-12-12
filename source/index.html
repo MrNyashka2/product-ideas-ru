@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 идей продуктов для IT — каталог</title>
+<meta name="description" content="Каталог из 100 идей программ для работы в IT: задача, функции, стек, срок MVP и модель монетизации. Локальный сайт с поиском и фильтрами.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <div class="brand">Идейник <span>каталог продуктов</span></div>
+    <div class="topbar__meta">100 идей · 10 направлений · 2026</div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <p class="eyebrow">Продукты для инженерной работы</p>
+    <h1>100 инструментов, которые <em>чинят</em> работу в IT</h1>
+    <p class="hero__lead">Не список абстрактных стартапов, а разбор конкретных болей: долгие ревью, нестабильные тесты, дорогой кластер, устаревшая документация. У каждой идеи — что она решает, ключевые функции, стек, срок до MVP и способ зарабатывать.</p>
+    <p class="hero__note">Идеи рабочие, но не проверенные рынком: спрос, конкуренты и цены нужно валидировать до разработки. Сложность S — дни, M — недели, L — месяцы работы небольшой команды.</p>
+  </div>
+  <aside class="spec" aria-label="Сводка каталога">
+    <div class="spec__head"><b>Спецификация</b><span>каталог / v1</span></div>
+    <dl>
+      <div class="spec__row"><dt>Направлений</dt><dd>10</dd></div>
+      <div class="spec__row"><dt>Идей</dt><dd>100</dd></div>
+      <div class="spec__row"><dt>Уровни сложности</dt><dd>S · M · L</dd></div>
+      <div class="spec__row"><dt>Фильтры</dt><dd>поиск · категория · сложность</dd></div>
+      <div class="spec__row"><dt>Работает</dt><dd>офлайн, без сервера</dd></div>
+    </dl>
+    <div class="spec__strip" aria-hidden="true">
+      <i style="background:#1f4fff"></i><i style="background:#0f9d8a"></i><i style="background:#8a5cf6"></i>
+      <i style="background:#d97706"></i><i style="background:#e0507a"></i><i style="background:#2f7d32"></i>
+      <i style="background:#b42318"></i><i style="background:#0e7490"></i><i style="background:#6d5bb8"></i>
+      <i style="background:#7c6a55"></i>
+    </div>
+  </aside>
+</section>
+
+<div class="controls" id="controls">
+  <div class="wrap">
+    <div class="controls__top">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="search" type="search" placeholder="Найти идею: тесты, кластер, документация…" autocomplete="off" aria-label="Поиск по идеям">
+        <kbd>/</kbd>
+      </div>
+      <div class="seg" role="group" aria-label="Фильтр по сложности">
+        <button type="button" data-cx="all" aria-pressed="true">все</button>
+        <button type="button" data-cx="S" aria-pressed="false">S</button>
+        <button type="button" data-cx="M" aria-pressed="false">M</button>
+        <button type="button" data-cx="L" aria-pressed="false">L</button>
+      </div>
+      <button class="ctl-btn" type="button" id="random" title="Открыть случайную идею из выборки">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="m15 15 6 6"></path><path d="M4 4l5 5"></path></svg>
+        Случайная
+      </button>
+      <button class="ctl-btn" type="button" id="favFilter" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z"></path></svg>
+        Избранное <span id="favCount">0</span>
+      </button>
+    </div>
+    <div class="controls__bottom">
+      <div class="chips" id="chips" role="group" aria-label="Категории"></div>
+      <label class="count" for="sort" style="display:flex;align-items:center;gap:8px">
+        <span id="result-count" aria-live="polite">Найдено: 100</span>
+        <select class="sort" id="sort" aria-label="Сортировка">
+          <option value="id">по порядку</option>
+          <option value="simple">сначала простые</option>
+          <option value="hard">сначала сложные</option>
+          <option value="alpha">по названию</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="catalog wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h3>Ничего не нашлось</h3>
+    <p>Попробуйте другой запрос или сбросьте фильтры — в каталоге 100 идей.</p>
+    <button class="ctl-btn ctl-btn--accent" type="button" id="reset">Сбросить фильтры</button>
+  </div>
+</main>
+
+<footer class="footer wrap">
+  <p>Каталог идей для внутренних и коммерческих продуктов. Оценки сложности и сроков ориентировочные, монетизация — гипотеза для проверки.</p>
+  <p style="font-family:var(--mono);font-size:12px">собрано в MultiTool · локальный файл</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer__head">
+    <span class="drawer__id" id="drawer-id">№ 001</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" type="button" id="fav" title="Добавить в избранное" aria-pressed="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z"></path></svg>
+    </button>
+    <button class="icon-btn" type="button" id="close" title="Закрыть" aria-label="Закрыть карточку">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="drawer__body" id="drawer-body"></div>
+</aside>
+
+<noscript>
+  <p style="padding:20px">Для поиска и фильтров нужен JavaScript. Идеи перечислены в файле data.js.</p>
+</noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

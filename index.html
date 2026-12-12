@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 идей продуктов для IT — каталог</title>
+<meta name="description" content="Каталог из 100 идей программ для работы в IT: задача, функции, стек, срок MVP и модель монетизации. Локальный сайт с поиском и фильтрами.">
+<style>:root {
+  --paper: #eef1f6;
+  --surface: #ffffff;
+  --ink: #0d1523;
+  --muted: #5b6a80;
+  --line: #d7dfea;
+  --line-strong: #b9c5d6;
+  --accent: #1f4fff;
+  --sun: #ff8a1f;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(13, 21, 35, .05), 0 12px 30px -18px rgba(13, 21, 35, .35);
+  --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  background-image:
+    linear-gradient(to right, rgba(13, 21, 35, .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 21, 35, .045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+a { color: var(--accent); }
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* ---------- header ---------- */
+
+.topbar {
+  border-bottom: 1px solid var(--line-strong);
+  background: rgba(238, 241, 246, .86);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 58px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-size: 17px;
+}
+
+.brand span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.topbar__meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .05em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 64px 0 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5.2vw, 66px);
+  line-height: .98;
+  letter-spacing: -.04em;
+  margin: 0 0 22px;
+  font-weight: 760;
+  max-width: 13ch;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero__lead {
+  margin: 0;
+  max-width: 52ch;
+  color: #31404f;
+  font-size: 17px;
+}
+
+.hero__note {
+  margin: 22px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 54ch;
+  border-left: 2px solid var(--line-strong);
+  padding-left: 14px;
+}
+
+.spec {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.spec__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec__head b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.spec dl {
+  margin: 0;
+  padding: 6px 18px 14px;
+}
+
+.spec__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px;
+}
+
+.spec__row:last-child { border-bottom: 0; }
+
+.spec__row dt { color: var(--muted); }
+
+.spec__row dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.spec__strip {
+  display: flex;
+  height: 7px;
+}
+
+.spec__strip i {
+  flex: 1;
+}
+
+/* ---------- controls ---------- */
+
+.controls {
+  position: sticky;
+  top: 58px;
+  z-index: 20;
+  background: rgba(238, 241, 246, .94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 14px 0;
+}
+
+.controls__top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search {
+  position: relative;
+  flex: 1 1 320px;
+  min-width: 240px;
+}
+
+.search svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.search input::placeholder { color: #8794a8; }
+
+.search kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #f6f8fb;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+.seg {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  height: 44px;
+}
+
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 0 13px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.ctl-btn {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ctl-btn:hover { border-color: var(--ink); }
+
+.ctl-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.ctl-btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.ctl-btn--accent:hover { background: #1a45dd; border-color: #1a45dd; }
+
+.controls__bottom {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+  flex: 1 1 auto;
+}
+
+.chip {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #33445a;
+}
+
+.chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+  flex: none;
+}
+
+.chip span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.chip[aria-pressed="true"] span { color: #b9c8dd; }
+
+@media (min-width: 1100px) {
+  .chips { flex-wrap: wrap; overflow: visible; }
+}
+
+.count {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+select.sort {
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+  padding: 0 8px;
+  color: #33445a;
+}
+
+/* ---------- grid ---------- */
+
+.catalog {
+  padding: 30px 0 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px 18px;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  box-shadow: 0 1px 0 rgba(13, 21, 35, .03);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.card:focus-visible { outline-offset: 2px; }
+
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card__cat i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+}
+
+.card__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #a3b0c2;
+  letter-spacing: .04em;
+}
+
+.card h2 {
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.card__tagline {
+  margin: 0;
+  color: #46586e;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.badge--S { background: #e7f6ef; color: #12704f; }
+.badge--M { background: #fff2df; color: #9a5b09; }
+.badge--L { background: #fdeaea; color: #a32626; }
+
+.card__foot .dot { color: #c3ccda; }
+
+.card__star {
+  margin-left: auto;
+  color: var(--sun);
+}
+
+/* ---------- empty ---------- */
+
+.empty {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .6);
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.empty p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+/* ---------- drawer ---------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 21, 35, .38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  z-index: 40;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(520px, 100%);
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+  z-index: 50;
+  transform: translateX(102%);
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -20px 0 60px -30px rgba(13, 21, 35, .5);
+}
+
+body.drawer-open .scrim { opacity: 1; pointer-events: auto; }
+body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
+
+.drawer__head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drawer__id {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+
+.drawer__head .spacer { flex: 1; }
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: #33445a;
+}
+
+.icon-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+.drawer__body {
+  overflow-y: auto;
+  padding: 26px 22px 32px;
+}
+
+.drawer__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.drawer__cat i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--ink));
+}
+
+.drawer h2 {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  margin: 0 0 6px;
+}
+
+.drawer__tagline {
+  color: #46586e;
+  margin: 0 0 20px;
+  font-size: 15.5px;
+}
+
+.drawer__desc {
+  margin: 0 0 24px;
+  font-size: 15.5px;
+  color: #22303f;
+}
+
+.drawer h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.features {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.features li {
+  display: flex;
+  gap: 10px;
+  font-size: 14.5px;
+  color: #22303f;
+}
+
+.features li::before {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: rgba(31, 79, 255, .12);
+  box-shadow: inset 0 0 0 1.5px rgba(31, 79, 255, .55);
+}
+
+.meta {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.meta div {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.meta div:last-child { border-bottom: 0; }
+
+.meta dt {
+  color: var(--muted);
+  flex: none;
+}
+
+.meta dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.drawer__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.drawer__nav {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+}
+
+.drawer__nav button {
+  flex: 1;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #33445a;
+}
+
+.drawer__nav button:hover { border-color: var(--ink); }
+
+/* ---------- footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--line-strong);
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 13.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer p { margin: 0; max-width: 60ch; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 44px 0 32px;
+  }
+  .hero h1 { max-width: 18ch; }
+  .grid { grid-template-columns: 1fr; }
+  .controls { top: 58px; }
+  .controls__bottom { margin-top: 10px; }
+}
+
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 28px); }
+  .topbar__meta { display: none; }
+  .hero { padding: 34px 0 28px; }
+  .hero h1 { font-size: clamp(32px, 10vw, 44px); }
+  .hero__lead { font-size: 15.5px; }
+  .search { flex-basis: 100%; }
+  .seg { height: 40px; order: 3; }
+  .ctl-btn { height: 40px; padding: 0 12px; font-size: 13.5px; }
+  .card { padding: 16px 16px 14px; }
+  .card h2 { font-size: 17.5px; }
+  .drawer { width: 100%; }
+  .drawer h2 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .topbar, .controls, .drawer, .scrim, .footer { display: none !important; }
+  body { background: #fff; }
+  .grid { grid-template-columns: 1fr; }
+  .card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <div class="brand">Идейник <span>каталог продуктов</span></div>
+    <div class="topbar__meta">100 идей · 10 направлений · 2026</div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <p class="eyebrow">Продукты для инженерной работы</p>
+    <h1>100 инструментов, которые <em>чинят</em> работу в IT</h1>
+    <p class="hero__lead">Не список абстрактных стартапов, а разбор конкретных болей: долгие ревью, нестабильные тесты, дорогой кластер, устаревшая документация. У каждой идеи — что она решает, ключевые функции, стек, срок до MVP и способ зарабатывать.</p>
+    <p class="hero__note">Идеи рабочие, но не проверенные рынком: спрос, конкуренты и цены нужно валидировать до разработки. Сложность S — дни, M — недели, L — месяцы работы небольшой команды.</p>
+  </div>
+  <aside class="spec" aria-label="Сводка каталога">
+    <div class="spec__head"><b>Спецификация</b><span>каталог / v1</span></div>
+    <dl>
+      <div class="spec__row"><dt>Направлений</dt><dd>10</dd></div>
+      <div class="spec__row"><dt>Идей</dt><dd>100</dd></div>
+      <div class="spec__row"><dt>Уровни сложности</dt><dd>S · M · L</dd></div>
+      <div class="spec__row"><dt>Фильтры</dt><dd>поиск · категория · сложность</dd></div>
+      <div class="spec__row"><dt>Работает</dt><dd>офлайн, без сервера</dd></div>
+    </dl>
+    <div class="spec__strip" aria-hidden="true">
+      <i style="background:#1f4fff"></i><i style="background:#0f9d8a"></i><i style="background:#8a5cf6"></i>
+      <i style="background:#d97706"></i><i style="background:#e0507a"></i><i style="background:#2f7d32"></i>
+      <i style="background:#b42318"></i><i style="background:#0e7490"></i><i style="background:#6d5bb8"></i>
+      <i style="background:#7c6a55"></i>
+    </div>
+  </aside>
+</section>
+
+<div class="controls" id="controls">
+  <div class="wrap">
+    <div class="controls__top">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="search" type="search" placeholder="Найти идею: тесты, кластер, документация…" autocomplete="off" aria-label="Поиск по идеям">
+        <kbd>/</kbd>
+      </div>
+      <div class="seg" role="group" aria-label="Фильтр по сложности">
+        <button type="button" data-cx="all" aria-pressed="true">все</button>
+        <button type="button" data-cx="S" aria-pressed="false">S</button>
+        <button type="button" data-cx="M" aria-pressed="false">M</button>
+        <button type="button" data-cx="L" aria-pressed="false">L</button>
+      </div>
+      <button class="ctl-btn" type="button" id="random" title="Открыть случайную идею из выборки">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5" /><path d="M4 20 21 3" /><path d="M21 16v5h-5" /><path d="m15 15 6 6" /><path d="M4 4l5 5" /></svg>
+        Случайная
+      </button>
+      <button class="ctl-btn" type="button" id="favFilter" aria-pressed="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z" /></svg>
+        Избранное <span id="favCount">0</span>
+      </button>
+    </div>
+    <div class="controls__bottom">
+      <div class="chips" id="chips" role="group" aria-label="Категории"></div>
+      <label class="count" for="sort" style="display:flex;align-items:center;gap:8px">
+        <span id="result-count" aria-live="polite">Найдено: 100</span>
+        <select class="sort" id="sort" aria-label="Сортировка">
+          <option value="id">по порядку</option>
+          <option value="simple">сначала простые</option>
+          <option value="hard">сначала сложные</option>
+          <option value="alpha">по названию</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="catalog wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h3>Ничего не нашлось</h3>
+    <p>Попробуйте другой запрос или сбросьте фильтры — в каталоге 100 идей.</p>
+    <button class="ctl-btn ctl-btn--accent" type="button" id="reset">Сбросить фильтры</button>
+  </div>
+</main>
+
+<footer class="footer wrap">
+  <p>Каталог идей для внутренних и коммерческих продуктов. Оценки сложности и сроков ориентировочные, монетизация — гипотеза для проверки.</p>
+  <p style="font-family:var(--mono);font-size:12px">собрано в MultiTool · локальный файл</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer__head">
+    <span class="drawer__id" id="drawer-id">№ 001</span>
+    <span class="spacer"></span>
+    <button class="icon-btn" type="button" id="fav" title="Добавить в избранное" aria-pressed="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z" /></svg>
+    </button>
+    <button class="icon-btn" type="button" id="close" title="Закрыть" aria-label="Закрыть карточку">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <div class="drawer__body" id="drawer-body"></div>
+</aside>
+
+<noscript>
+  <p style="padding:20px">Для поиска и фильтров нужен JavaScript. Идеи перечислены в файле data.js.</p>
+</noscript>
+
+<script>window.CATEGORIES = [
+  { id: "dev", name: "Разработка и код", short: "код", color: "#1f4fff" },
+  { id: "qa", name: "Тестирование и качество", short: "QA", color: "#0f9d8a" },
+  { id: "ops", name: "DevOps и инфраструктура", short: "ops", color: "#8a5cf6" },
+  { id: "data", name: "Данные и аналитика", short: "data", color: "#d97706" },
+  { id: "support", name: "Поддержка и клиенты", short: "саппорт", color: "#e0507a" },
+  { id: "ai", name: "ИИ и автоматизация", short: "AI", color: "#2f7d32" },
+  { id: "sec", name: "Безопасность и комплаенс", short: "security", color: "#b42318" },
+  { id: "pm", name: "Проекты и продукт", short: "PM", color: "#0e7490" },
+  { id: "docs", name: "Знания и обучение", short: "docs", color: "#6d5bb8" },
+  { id: "internal", name: "Внутренние сервисы IT", short: "IT-сервис", color: "#7c6a55" }
+];
+
+window.IDEAS = [
+  {
+    id: 1, cat: "dev", title: "Diff Radar",
+    tagline: "Ревью, которое говорит о риске, а не о пробелах",
+    desc: "Разбирает пулл-реквест по AST и истории инцидентов: какие модули затронуты, где раньше были падения, что связано с платежами и авторизацией. В отличие от линтера пишет о последствиях изменения, а не о стиле кода.",
+    features: ["Карта затронутых модулей и их владельцев", "Связка диффа с прошлыми инцидентами", "Ранжирование файлов по риску", "Короткое резюме комментарием в PR"],
+    who: "Тимлиды и ревьюеры в командах 5–50 человек", stack: "GitHub/GitLab API, tree-sitter, Postgres", mvp: "3–4 недели", c: "M", money: "SaaS $10–15 за разработчика в месяц"
+  },
+  {
+    id: 2, cat: "dev", title: "Schema Drift Guard",
+    tagline: "Ловит расхождение схемы БД до деплоя",
+    desc: "Сравнивает фактическую схему стендов и прода с миграциями в репозитории. Показывает опасные операции — drop column, смена типа, отсутствующий индекс — и оценивает время блокировок на объёме таблиц.",
+    features: ["Diff схемы по средам", "Оценка блокировок по статистике таблиц", "Проверка отката миграции", "Отчёт в пайплайн и в чат"],
+    who: "Backend-команды с ручными миграциями", stack: "Postgres/MySQL, Node.js, Docker", mvp: "2–3 недели", c: "M", money: "От $99 за инстанс"
+  },
+  {
+    id: 3, cat: "dev", title: "Snippet Keeper",
+    tagline: "Командная база сниппетов с версиями и подстановкой",
+    desc: "Хранит переиспользуемые куски кода, конфигов и запросов с параметрами. Подставляет переменные окружения, проверяет синтаксис и показывает, в каких репозиториях сниппет уже скопирован.",
+    features: ["Параметры и шаблоны", "Проверка синтаксиса при сохранении", "Поиск по языку и тегам", "CLI для вставки без выхода из редактора"],
+    who: "Команды, где одни и те же куски копируют из чата", stack: "Go, SQLite, VS Code extension", mvp: "2 недели", c: "S", money: "Open-core + $6 за пользователя"
+  },
+  {
+    id: 4, cat: "dev", title: "API Contract Sentinel",
+    tagline: "Несовместимые изменения API видны до релиза",
+    desc: "Следит за OpenAPI и gRPC-контрактами, сравнивает версии и помечает breaking changes: удалённые поля, сузившиеся типы, новые обязательные параметры. Показывает, какие клиенты пострадают.",
+    features: ["Семантический diff контрактов", "Список потребителей по логам", "Правила допустимых изменений", "Гейт в CI с понятным сообщением"],
+    who: "Платформенные команды и публичные API", stack: "Python, OpenAPI parser, protobuf", mvp: "3 недели", c: "M", money: "SaaS от $149 в месяц"
+  },
+  {
+    id: 5, cat: "dev", title: "Regex Bench",
+    tagline: "Регулярки проверяются на реальных логах, а не на примерах",
+    desc: "Загружаете выборку логов, пишете выражение и сразу видите долю совпадений, ложные срабатывания и время выполнения. Показывает проблемные места с катастрофическим бэктрекингом.",
+    features: ["Прогон на файле до 1 ГБ потоком", "Замер времени и предупреждение о бэктрекинге", "Сравнение нескольких выражений", "Генерация тест-кейсов из совпадений"],
+    who: "Разработчики, SRE и аналитики логов", stack: "Rust/WASM, Web Worker", mvp: "2 недели", c: "S", money: "Freemium, $5 в месяц за Pro"
+  },
+  {
+    id: 6, cat: "dev", title: "Flag Compass",
+    tagline: "Аудит фича-флагов: что уже мертво, а что забыто включённым",
+    desc: "Собирает флаги из кода и из систем вроде LaunchDarkly, сопоставляет с фактическим трафиком. Показывает флаги, которые всегда включены, никогда не включались и держат мёртвые ветки кода.",
+    features: ["Инвентаризация флагов и владельцев", "Расчёт охвата по событиям", "Список к удалению с оценкой риска", "Напоминания о сроках жизни флага"],
+    who: "Продуктовые команды с непрерывным деплоем", stack: "TypeScript, REST API флаг-сервисов", mvp: "3 недели", c: "M", money: "От $0,01 за проверку, тариф от $79"
+  },
+  {
+    id: 7, cat: "dev", title: "Codebase Cartographer",
+    tagline: "Карта кода для нового человека и для релиза",
+    desc: "Строит интерактивную карту модулей, зависимостей и владельцев по git-истории. Позволяет проложить маршрут от HTTP-эндпоинта до таблицы в БД и увидеть, кто чаще менял каждый участок.",
+    features: ["Граф зависимостей и циклов", "Маршрут от роута до запроса в БД", "Владельцы по частоте коммитов", "Экспорт карты в SVG"],
+    who: "Онбординг, архитектурные ревью, аудит наследия", stack: "Go, tree-sitter, Neo4j или SQLite", mvp: "4 недели", c: "L", money: "SaaS $12 за разработчика"
+  },
+  {
+    id: 8, cat: "dev", title: "Env Vault Lite",
+    tagline: "Секреты и переменные окружения без .env в мессенджерах",
+    desc: "Мини-хранилище переменных для небольших команд: шифрование на клиенте, выдача по ролям, аудит доступа. Раздаёт env-файлы через CLI и сразу отзывает доступ при увольнении.",
+    features: ["Шифрование на стороне клиента", "Выдача окружений по роли и проекту", "CLI-подстановка в docker run и CI", "Журнал доступа к каждому ключу"],
+    who: "Команды до 30 человек без выделенного security", stack: "Go, libsodium, Postgres", mvp: "3 недели", c: "M", money: "$4 за пользователя в месяц"
+  },
+  {
+    id: 9, cat: "dev", title: "PR Queue Balancer",
+    tagline: "Ревью распределяется по нагрузке, а не по дружбе",
+    desc: "Смотрит на открытые PR, часовые пояса, занятость и историю ревью, предлагает ревьюера и напоминает, если PR висит. Считает время до первого содержательного комментария по командам.",
+    features: ["Автоназначение с учётом загрузки", "Метрика time-to-first-review", "Эскалация застрявших PR", "Настройка правил для критичных путей"],
+    who: "Инженерные менеджеры и платформенные команды", stack: "GitHub App, TypeScript, Redis", mvp: "2–3 недели", c: "M", money: "$3 за разработчика"
+  },
+  {
+    id: 10, cat: "dev", title: "Repro Recorder",
+    tagline: "Баг воспроизводится одним кликом, а не перепиской",
+    desc: "Записывает действия пользователя в веб-приложении: клики, ввод, сетевые запросы, состояние хранилищ и консоль. Собирает всё в файл, который разработчик проигрывает локально и видит точную причину сбоя.",
+    features: ["Запись действий и сети без видео", "Маскирование персональных данных", "Проигрывание в локальном окружении", "Автоматическая привязка к тикету"],
+    who: "Продуктовые команды с активной поддержкой", stack: "TypeScript, Chrome API, S3-совместимое хранилище", mvp: "4 недели", c: "L", money: "SaaS от $29 в месяц"
+  },
+  {
+    id: 11, cat: "qa", title: "Flaky Hunter",
+    tagline: "Находит нестабильные тесты и их настоящую причину",
+    desc: "Собирает историю прогонов, выделяет тесты с плавающим результатом и группирует их по вероятной причине: гонка, время, сеть, порядок запуска. Предлагает карантин и повторный прогон только подозрительных.",
+    features: ["Статистика флаки по истории CI", "Кластеризация причин по логам", "Автокарантин с напоминанием", "Экономия минут CI в отчёте"],
+    who: "QA-лиды и команды с большим e2e-набором", stack: "Python, ClickHouse, JUnit XML", mvp: "3 недели", c: "M", money: "От $99 в месяц"
+  },
+  {
+    id: 12, cat: "qa", title: "Test Gap Mapper",
+    tagline: "Покрытие по бизнес-сценариям, а не по строкам",
+    desc: "Связывает тесты с пользовательскими сценариями и требованиями, показывает, какие пути не проверяются вообще. В отличие от покрытия строк отвечает на вопрос, какие деньги и функции остались без проверки.",
+    features: ["Матрица сценариев и тестов", "Импорт требований из Jira", "Приоритет пробелов по критичности", "Отчёт для релизного комитета"],
+    who: "QA-лиды, продакт-менеджеры, аудиторы качества", stack: "Python, Jira API, Postgres", mvp: "4 недели", c: "L", money: "От $199 в месяц за проект"
+  },
+  {
+    id: 13, cat: "qa", title: "Visual Drift",
+    tagline: "Визуальные регрессии без ложных срабатываний",
+    desc: "Снимает скриншоты ключевых страниц и сравнивает их с учётом шрифтов, антиалиасинга и динамических блоков. Помечает только значимые изменения и группирует их по компонентам дизайн-системы.",
+    features: ["Умное сравнение без шума рендеринга", "Маски динамических областей", "Группировка по компонентам", "Просмотр diff в браузере"],
+    who: "Фронтенд-команды и дизайн-системы", stack: "Playwright, sharp, S3", mvp: "3 недели", c: "M", money: "$49 за проект"
+  },
+  {
+    id: 14, cat: "qa", title: "Load Story",
+    tagline: "Нагрузочный сценарий из реального трафика",
+    desc: "Берёт логи доступа или трейсы, восстанавливает последовательности запросов и собирает реалистичный профиль нагрузки. Генерирует k6-сценарий с распределением по эндпоинтам и паузами пользователей.",
+    features: ["Импорт логов nginx и OTel-трейсов", "Генерация k6/JMeter сценария", "Профиль по времени суток", "Отчёт о деградации до релиза"],
+    who: "SRE и команды перед распродажами и запусками", stack: "Go, k6, ClickHouse", mvp: "3–4 недели", c: "M", money: "От $149 в месяц"
+  },
+  {
+    id: 15, cat: "qa", title: "A11y Gate",
+    tagline: "Доступность как тест в пайплайне, а не разовый аудит",
+    desc: "Прогоняет страницы и компоненты через проверки доступности, отслеживает регрессии и не даёт им вернуться. Объясняет нарушение по-человечески и показывает готовый фрагмент исправления.",
+    features: ["Проверки WCAG по компонентам", "Базлайн и защита от регрессий", "Понятные объяснения и примеры кода", "Отчёт по релизу"],
+    who: "Фронтенд-команды, госсектор, банки", stack: "Playwright, axe-core, TypeScript", mvp: "2–3 недели", c: "M", money: "$79 за проект"
+  },
+  {
+    id: 16, cat: "qa", title: "Seed Data Forge",
+    tagline: "Тестовые данные, похожие на настоящие, без персональных данных",
+    desc: "Генерирует связанные наборы данных по схеме БД: клиенты, заказы, платежи с корректными связями и реалистичными распределениями. Умеет маскировать копию прода, сохраняя закономерности для тестов.",
+    features: ["Генерация по схеме с учётом внешних ключей", "Реалистичные распределения и аномалии", "Маскирование копии прода", "Воспроизводимый seed по зерну"],
+    who: "QA, разработчики, демо-стенды", stack: "Python, Faker, Postgres", mvp: "2–3 недели", c: "M", money: "Open-core, $49 за команду"
+  },
+  {
+    id: 17, cat: "qa", title: "Device Farm Lite",
+    tagline: "Ручные прогоны на реальных устройствах без своего парка",
+    desc: "Даёт удалённый доступ к браузерам и телефонам с записью экрана и логов, бронированием по времени и шаблонами чек-листов. В отличие от гигантских ферм рассчитан на команды, которым нужны 20 устройств, а не 2000.",
+    features: ["Бронирование устройств по слотам", "Запись экрана и логов сессии", "Чек-листы с отметками", "ADB и devtools в браузере"],
+    who: "Мобильные команды без своего парка", stack: "WebRTC, Android/ADB, Go", mvp: "6–8 недель", c: "L", money: "$0,8 за минуту устройства"
+  },
+  {
+    id: 18, cat: "qa", title: "Triage Copilot",
+    tagline: "Баг-репорты превращаются в приоритетный список",
+    desc: "Читает входящие баги, находит дубликаты, определяет компонент и серьёзность по описанию и истории похожих тикетов. Дописывает недостающие шаги воспроизведения вопросами автору.",
+    features: ["Поиск дубликатов по тексту и логам", "Автоклассификация компонента и severity", "Шаблон уточняющих вопросов", "Дашборд «что горит»"],
+    who: "QA-лиды и продукты с потоком багов", stack: "LLM API, эмбеддинги, Jira API", mvp: "3 недели", c: "M", money: "$0,05 за тикет"
+  },
+  {
+    id: 19, cat: "qa", title: "Contract Test Hub",
+    tagline: "Сервисы договариваются о поведении до интеграции",
+    desc: "Хранит контракты между сервисами, проверяет обе стороны против них и показывает, кто нарушил договорённость. Убирает необходимость поднимать весь стенд для проверки одной интеграции.",
+    features: ["Pact-совместимое хранилище контрактов", "Проверка провайдера и потребителя", "Граф интеграций", "Гейт на деплой при нарушении"],
+    who: "Микросервисные команды от 3 сервисов", stack: "Go, Postgres, Pact-формат", mvp: "4 недели", c: "L", money: "От $199 в месяц"
+  },
+  {
+    id: 20, cat: "qa", title: "Release Readiness Score",
+    tagline: "Один экран перед релизом: готовы или нет",
+    desc: "Собирает сигналы из CI, тестов, баг-трекера, мониторинга и ревью, считает оценку готовности релиза и объясняет, что именно её снижает. Позволяет команде договориться о правилах один раз.",
+    features: ["Правила готовности в конфиге", "Оценка с расшифровкой вклада", "История релизов и срывов", "Экспорт отчёта для стейкхолдеров"],
+    who: "Релиз-менеджеры и тимлиды", stack: "TypeScript, CI API, Postgres", mvp: "3 недели", c: "M", money: "От $129 в месяц"
+  },
+  {
+    id: 21, cat: "ops", title: "K8s Cost Lens",
+    tagline: "Кто в кластере тратит деньги и почему",
+    desc: "Раскладывает счёт облака по namespace, командам и сервисам, сопоставляя запросы ресурсов с фактическим потреблением. Показывает конкретные requests, которые можно уменьшить, и стоимость простоя.",
+    features: ["Разбивка затрат по командам", "Рекомендации по requests и limits", "История роста затрат", "Аллерты на аномальный скачок"],
+    who: "Платформенные команды и финтех с K8s", stack: "Prometheus, PromQL, ClickHouse, Go", mvp: "4 недели", c: "L", money: "3% от найденной экономии или $299 в месяц"
+  },
+  {
+    id: 22, cat: "ops", title: "Pipeline Linter",
+    tagline: "Медленный и хрупкий CI чинится до того, как надоест",
+    desc: "Анализирует конфигурацию пайплайнов и историю прогонов: находит избыточные шаги, отсутствие кэша, повторные сборки, опасные секреты в логах. Предлагает конкретный патч конфигурации.",
+    features: ["Статический разбор YAML пайплайнов", "Оценка времени по шагам", "Поиск утечек секретов в логах", "Готовый diff конфигурации"],
+    who: "DevOps и команды, у которых CI идёт 40 минут", stack: "Go, YAML AST, GitHub/GitLab API", mvp: "3 недели", c: "M", money: "Open-core + $99 за репозиторий"
+  },
+  {
+    id: 23, cat: "ops", title: "Incident Timeline",
+    tagline: "Постмортем собирается сам, пока память свежа",
+    desc: "Тянет события из мессенджера, алертов, деплоев и тикетов, выстраивает единую временную шкалу инцидента. Помогает заполнить причины и действия, не восстанавливая хронологию по переписке.",
+    features: ["Единая шкала из нескольких источников", "Автоматические отметки деплоев", "Шаблон постмортема с причиной", "База повторяющихся причин"],
+    who: "SRE, дежурные, менеджеры инцидентов", stack: "Slack/Teams API, TypeScript, Postgres", mvp: "3 недели", c: "M", money: "$8 за пользователя"
+  },
+  {
+    id: 24, cat: "ops", title: "On-call Fairness",
+    tagline: "График дежурств без перекоса и выгорания",
+    desc: "Строит расписание с учётом часовых поясов, отпусков, нагрузки прошлых месяцев и пожеланий. Показывает, кто дежурит слишком часто и сколько ночных подъёмов пришлось на человека.",
+    features: ["Генерация графика с ограничениями", "Учёт ночных и выходных", "Обмен сменами с подтверждением", "Экспорт в календарь"],
+    who: "Команды от 5 инженеров с 24/7 поддержкой", stack: "TypeScript, Postgres, iCal", mvp: "2–3 недели", c: "S", money: "$5 за пользователя"
+  },
+  {
+    id: 25, cat: "ops", title: "Config Drift Detector",
+    tagline: "Прод отличается от Terraform — и это видно",
+    desc: "Сравнивает реальное состояние облачных ресурсов с описанным в инфраструктурном коде и показывает расхождения. Помечает ручные правки, которые исчезнут при следующем применении.",
+    features: ["Diff реального состояния и кода", "Поиск ручных изменений", "Оценка риска применения", "Отчёт по расписанию"],
+    who: "DevOps-команды с Terraform и ручными правками", stack: "Terraform providers, Go, Postgres", mvp: "4 недели", c: "L", money: "От $149 за аккаунт"
+  },
+  {
+    id: 26, cat: "ops", title: "Backup Proof",
+    tagline: "Бэкапы проверяются восстановлением, а не наличием файлов",
+    desc: "Регулярно разворачивает резервную копию в изолированное окружение, проверяет целостность и ключевые запросы, замеряет время восстановления. Даёт отчёт, который можно показать аудитору.",
+    features: ["Автоматическое тестовое восстановление", "Проверка целостности и запросов", "Замер RTO и RPO", "Отчёт для аудита"],
+    who: "Компании с требованием регулярных проверок бэкапов", stack: "Docker, Postgres/MySQL, Python", mvp: "3–4 недели", c: "M", money: "От $99 за базу"
+  },
+  {
+    id: 27, cat: "ops", title: "Log Sampler",
+    tagline: "Полные логи без счетов за хранение",
+    desc: "Собирает все логи, но хранит подробно только интересное: ошибки, медленные запросы, редкие события. Остальное сжимает в агрегаты с возможностью поднять детализацию по запросу.",
+    features: ["Правила детализации по сервисам", "Агрегаты вместо сырых строк", "Подъём детализации на время инцидента", "Совместимость с OpenSearch"],
+    who: "SRE с дорогим логированием", stack: "Rust, OpenSearch, S3", mvp: "5 недель", c: "L", money: "Экономия 40% от счёта, подписка от $199"
+  },
+  {
+    id: 28, cat: "ops", title: "Deploy Window Guard",
+    tagline: "Деплой не пройдёт в неудачное время",
+    desc: "Проверяет календарь релизов, маркетинговые кампании, окна поддержки и текущие инциденты перед запуском деплоя. Блокирует выкладку или требует подтверждения ответственного.",
+    features: ["Правила запретных окон", "Проверка активных инцидентов", "Подтверждение по роли", "Журнал всех блокировок"],
+    who: "Компании с распродажами и регулируемыми окнами", stack: "TypeScript, CI plugins, Postgres", mvp: "2 недели", c: "S", money: "$49 за команду"
+  },
+  {
+    id: 29, cat: "ops", title: "Cert Expiry Watch",
+    tagline: "Сертификаты и домены не истекают внезапно",
+    desc: "Следит за сроками TLS-сертификатов, доменов и ключей подписи, проверяет цепочки и предупреждает заранее. Умеет сам продлевать через ACME и уведомлять владельца сервиса.",
+    features: ["Инвентарь сертификатов и доменов", "Проверка цепочки и алгоритмов", "Автопродление ACME", "Эскалация по владельцам"],
+    who: "Ops-команды с десятками домов", stack: "Go, ACME, Prometheus exporter", mvp: "2 недели", c: "S", money: "Open-source + $29 за мониторинг"
+  },
+  {
+    id: 30, cat: "ops", title: "Runbook Runner",
+    tagline: "Runbook выполняется кнопкой, а не копипастой из вики",
+    desc: "Превращает инструкции по восстановлению в исполняемые шаги с проверками и подтверждениями. Каждый шаг логируется, а после инцидента видно, где именно отклонились от плана.",
+    features: ["Шаги с командами и подтверждением", "Проверки результата между шагами", "Права на опасные действия", "Журнал выполнения для постмортема"],
+    who: "SRE и дежурные в критичных системах", stack: "Go, SSH/K8s API, Postgres", mvp: "4 недели", c: "L", money: "От $199 за команду"
+  },
+  {
+    id: 31, cat: "data", title: "Metric Dictionary",
+    tagline: "Одна метрика — одно определение на всю компанию",
+    desc: "Каталог метрик с формулами, владельцами, источниками и историей изменений. Позволяет увидеть, что «активный клиент» в маркетинге и в продукте считается по-разному, и зафиксировать единое определение.",
+    features: ["Каталог с формулами и SQL", "Владелец и статус метрики", "История изменений определения", "Проверка расхождений между отчётами"],
+    who: "Аналитики и продуктовые команды от 20 человек", stack: "Python, dbt-интеграция, Postgres", mvp: "4 недели", c: "L", money: "$6 за пользователя"
+  },
+  {
+    id: 32, cat: "data", title: "SQL Review Bot",
+    tagline: "Тяжёлые запросы ловятся до продакшена",
+    desc: "Проверяет SQL в пулл-реквестах и BI-запросах: отсутствие индексов, декартовы произведения, `select *` на широких таблицах, запросы без лимита. Оценивает стоимость по статистике плана.",
+    features: ["Разбор плана запроса", "Оценка стоимости по статистике", "Правила под ваш диалект", "Комментарий в PR"],
+    who: "Data-команды и аналитики с доступом к проду", stack: "Python, sqlglot, Postgres", mvp: "3 недели", c: "M", money: "От $99 в месяц"
+  },
+  {
+    id: 33, cat: "data", title: "Freshness Monitor",
+    tagline: "Данные в дашборде устарели — и это видно сразу",
+    desc: "Следит за временем последней загрузки таблиц и витрин, проверяет объёмы и дубликаты, показывает статус на самом дашборде. Предупреждает владельца отчёта до того, как решение примут по старым цифрам.",
+    features: ["SLA свежести по таблицам", "Проверки объёма и дублей", "Бейдж статуса на дашборде", "Алерты владельцам"],
+    who: "BI-команды и руководители, смотрящие на цифры", stack: "Python, Airflow/dbt hooks, Postgres", mvp: "2–3 недели", c: "S", money: "$49 за источник"
+  },
+  {
+    id: 34, cat: "data", title: "Sheet to Dashboard",
+    tagline: "Из привычного Excel в живой дашборд за десять минут",
+    desc: "Позволяет нетехническому сотруднику загрузить таблицу, описать нужные разрезы и получить ссылку на обновляемый дашборд. Отличается от BI тем, что не требует модели данных и обучения.",
+    features: ["Загрузка XLSX/CSV с очисткой", "Автоподбор типов и разрезов", "Обновление по расписанию", "Публичная ссылка с паролем"],
+    who: "Небольшие компании и отделы без аналитиков", stack: "Python, DuckDB, React", mvp: "4 недели", c: "L", money: "$19–79 в месяц"
+  },
+  {
+    id: 35, cat: "data", title: "Event Schema Registry Lite",
+    tagline: "События аналитики не расходятся по смыслу",
+    desc: "Хранит схемы продуктовых событий, проверяет новые события на соответствие, ловит переименования и пропавшие свойства. Даёт аналитикам и разработчикам общий контракт вместо договорённостей в чате.",
+    features: ["Реестр событий и свойств", "Валидация входящего потока", "Поиск дублей по смыслу", "Диаграмма воронки из событий"],
+    who: "Продуктовые аналитики и мобильные команды", stack: "Go, JSON Schema, Kafka", mvp: "4 недели", c: "L", money: "$99 за проект"
+  },
+  {
+    id: 36, cat: "data", title: "Anomaly Digest",
+    tagline: "Утром приходит не тысяча алертов, а три объяснения",
+    desc: "Считает отклонения по ключевым метрикам, объединяет связанные сигналы в один эпизод и объясняет вероятную причину на человеческом языке. Отправляет дайджест вместо потока уведомлений.",
+    features: ["Обнаружение отклонений по сезонности", "Группировка связанных сигналов", "Объяснение с разбивкой по сегментам", "Утренний дайджест"],
+    who: "Продуктовые и маркетинговые команды", stack: "Python, Prophet/STL, Postgres", mvp: "4 недели", c: "L", money: "$149 за 50 метрик"
+  },
+  {
+    id: 37, cat: "data", title: "Cohort Studio",
+    tagline: "Когортный анализ без аналитика в очереди",
+    desc: "Позволяет собрать когорты по любому событию и посмотреть удержание, выручку и возвраты в одном экране. Сохраняет определения и переиспользует их в других отчётах.",
+    features: ["Конструктор когорт без SQL", "Retention и LTV по когортам", "Сравнение периодов", "Сохранённые определения"],
+    who: "Продуктовые менеджеры подписочных сервисов", stack: "DuckDB, React, TypeScript", mvp: "4 недели", c: "L", money: "$99–299 в месяц"
+  },
+  {
+    id: 38, cat: "data", title: "PII Map",
+    tagline: "Где лежат персональные данные — известно точно",
+    desc: "Сканирует схемы и выборки, находит персональные данные по названиям и содержимому, строит карту потоков. Помогает ответить на запрос субъекта данных и подготовить отчёт по обработке.",
+    features: ["Поиск PII по колонкам и значениям", "Карта потоков между системами", "Сроки хранения и владельцы", "Отчёт для проверки"],
+    who: "Компании с требованиями 152-ФЗ и GDPR", stack: "Python, regex + NER, Postgres", mvp: "4 недели", c: "L", money: "От $299 в месяц"
+  },
+  {
+    id: 39, cat: "data", title: "Warehouse Cost Splitter",
+    tagline: "Кто съедает бюджет хранилища и вычислений",
+    desc: "Разбирает счёт Snowflake/BigQuery/ClickHouse по пользователям, командам и запросам. Показывает ТОП дорогих отчётов и предлагает кэширование или материализацию.",
+    features: ["Разбивка по пользователям и отчётам", "ТОП дорогих запросов", "Рекомендации по кэшу", "Бюджеты и алерты"],
+    who: "Data-платформы со счётом от $5k в месяц", stack: "Python, API облаков, Postgres", mvp: "3–4 недели", c: "M", money: "10% экономии или $199 в месяц"
+  },
+  {
+    id: 40, cat: "data", title: "Ask to Chart",
+    tagline: "Вопрос словами — график с проверяемым запросом",
+    desc: "Переводит вопрос на естественном языке в SQL, показывает сам запрос и результат, даёт проверку на типичные ошибки интерпретации. Не скрывает SQL, чтобы аналитик мог проверить логику.",
+    features: ["Вопрос в SQL с показом запроса", "Словарь метрик и синонимов", "Предупреждения о неоднозначности", "Сохранение удачных запросов"],
+    who: "Руководители и аналитики с готовой витриной", stack: "LLM API, DuckDB, React", mvp: "4 недели", c: "L", money: "$49 за пользователя"
+  },
+  {
+    id: 41, cat: "support", title: "Macro Composer",
+    tagline: "Ответы поддержки собираются из проверенных блоков",
+    desc: "Хранит блоки ответов с версиями, переменными и правилами использования. Собирает ответ из блоков, проверяет актуальность ссылок и не даёт отправить устаревшую инструкцию.",
+    features: ["Библиотека блоков с версиями", "Переменные клиента и заказа", "Проверка ссылок перед отправкой", "Метрики использования блоков"],
+    who: "Службы поддержки от 5 операторов", stack: "TypeScript, Postgres, Zendesk/Intercom API", mvp: "2–3 недели", c: "S", money: "$6 за оператора"
+  },
+  {
+    id: 42, cat: "support", title: "Ticket Clustering",
+    tagline: "Тысяча тикетов превращается в десять проблем",
+    desc: "Кластеризует обращения по смыслу, отделяет массовые инциденты от индивидуальных и показывает динамику. Позволяет увидеть, что 30% обращений вызваны одним багом или одной непонятной страницей.",
+    features: ["Кластеризация по эмбеддингам", "Определение массового инцидента", "Динамика кластеров по дням", "Связка с релизами"],
+    who: "Руководители поддержки и продукта", stack: "Python, эмбеддинги, ClickHouse", mvp: "3–4 недели", c: "M", money: "От $149 в месяц"
+  },
+  {
+    id: 43, cat: "support", title: "SLA Watchdog",
+    tagline: "Нарушение SLA видно до того, как оно случилось",
+    desc: "Считает оставшееся время по каждому тикету с учётом календаря поддержки, приоритета и очереди. Поднимает тикет вверх или переводит на другого оператора, когда время подходит к концу.",
+    features: ["Таймер по правилам SLA", "Прогноз риска нарушения", "Автоэскалация и передача", "Отчёт по нарушениям"],
+    who: "Поддержка с договорными сроками", stack: "TypeScript, Redis, Zendesk API", mvp: "2 недели", c: "S", money: "$4 за оператора"
+  },
+  {
+    id: 44, cat: "support", title: "Churn Signal",
+    tagline: "Клиент уходит молча — инструмент это замечает",
+    desc: "Ищет признаки оттока в поведении и общении: падение активности, рост обращений, негатив в последних ответах, неоплаченный счёт. Собирает список клиентов, с которыми стоит поговорить на этой неделе.",
+    features: ["Скоринг риска по поведению", "Причины риска в карточке", "Очередь на обзвон для менеджеров", "Связка с CRM"],
+    who: "B2B-сервисы с подпиской", stack: "Python, dbt, CRM API", mvp: "4 недели", c: "L", money: "$2 за активного клиента"
+  },
+  {
+    id: 45, cat: "support", title: "Voice of Customer Digest",
+    tagline: "Что клиенты просят на самом деле",
+    desc: "Собирает обращения, отзывы и оценки, выделяет повторяющиеся темы и связывает их с функциями продукта. Еженедельно отправляет короткий дайджест с цитатами и числом упоминаний.",
+    features: ["Тематическая разметка обращений", "Частотность и динамика тем", "Цитаты с ссылками на источник", "Связка с роадмапом"],
+    who: "Продакты и исследователи", stack: "LLM API, Python, Postgres", mvp: "3 недели", c: "M", money: "$99 за проект"
+  },
+  {
+    id: 46, cat: "support", title: "Escalation Router",
+    tagline: "Сложный тикет уходит тому, кто его решит",
+    desc: "Определяет тему и сложность обращения, находит нужную команду и человека по истории решений похожих задач. Не даёт тикету гулять по отделам неделю.",
+    features: ["Маршрутизация по теме и навыкам", "История решений похожих тикетов", "Учёт занятости и часовых поясов", "Метрика повторных передач"],
+    who: "Вторая и третья линия поддержки", stack: "TypeScript, эмбеддинги, Postgres", mvp: "3 недели", c: "M", money: "$5 за агента"
+  },
+  {
+    id: 47, cat: "support", title: "Status Page Autopilot",
+    tagline: "Статус-страница обновляется вместе с инцидентом",
+    desc: "Связывает состояние сервисов с алертами и подсказывает текст обновления статуса. Автоматически публикует начало, обновления и закрытие инцидента по шаблону, согласованному заранее.",
+    features: ["Автопубликация по событию алерта", "Шаблоны сообщений по типам сбоя", "Подписка клиентов на компоненты", "История доступности"],
+    who: "SaaS-компании с публичным SLA", stack: "TypeScript, Prometheus webhook, Postgres", mvp: "3 недели", c: "M", money: "$49 за сервис"
+  },
+  {
+    id: 48, cat: "support", title: "Knowledge Gap Finder",
+    tagline: "База знаний закрывает те пробелы, которые реально болят",
+    desc: "Сопоставляет вопросы клиентов со статьями базы знаний: находит темы без статьи, статьи без просмотров и статьи, после которых всё равно пишут в поддержку. Формирует очередь на написание.",
+    features: ["Поиск тем без статей", "Оценка эффективности статей", "Очередь на написание по частоте", "Проверка устаревших скриншотов"],
+    who: "Support- и documentation-команды", stack: "Python, эмбеддинги, Confluence/Notion API", mvp: "3 недели", c: "M", money: "$79 за проект"
+  },
+  {
+    id: 49, cat: "support", title: "CSAT Root Cause",
+    tagline: "Низкая оценка объясняется, а не просто считается",
+    desc: "Связывает оценки клиентов с диалогами, темами и действиями операторов. Показывает, какие именно процессы дают негатив: долгое ожидание, повторные объяснения, ошибки бота.",
+    features: ["Связка оценки с диалогом", "Разбор причин негатива", "Сравнение операторов и смен", "Рекомендации по процессу"],
+    who: "Руководители клиентского сервиса", stack: "Python, LLM API, Postgres", mvp: "3–4 недели", c: "M", money: "$99 за проект"
+  },
+  {
+    id: 50, cat: "support", title: "Shift Handover",
+    tagline: "Смена сдаётся структурно, а не голосовым сообщением",
+    desc: "Формирует сводку смены: открытые инциденты, подозрительные клиенты, незакрытые обещания и договорённости с другими отделами. Передаёт её следующей смене с подтверждением прочтения.",
+    features: ["Автосбор открытых задач", "Отметки «обещали клиенту»", "Подтверждение передачи", "Поиск по истории смен"],
+    who: "Круглосуточные линии поддержки", stack: "TypeScript, Postgres, мессенджеры", mvp: "2 недели", c: "S", money: "$3 за агента"
+  },
+  {
+    id: 51, cat: "ai", title: "Prompt Ops",
+    tagline: "Промпты живут как код: версии, тесты, откаты",
+    desc: "Хранит промпты с версиями, прогоняет их на наборе примеров при каждом изменении и сравнивает качество. Позволяет откатить неудачную правку и увидеть, что именно ухудшилось.",
+    features: ["Версионирование и diff промптов", "Регрессионный набор примеров", "Сравнение моделей и температур", "Откат одной кнопкой"],
+    who: "Команды, встраивающие LLM в продукт", stack: "Python, Postgres, LLM API", mvp: "3 недели", c: "M", money: "$49 за проект"
+  },
+  {
+    id: 52, cat: "ai", title: "LLM Cost Firewall",
+    tagline: "Счёт за модель неожиданно вырос — но не в конце месяца",
+    desc: "Ставит лимиты по командам, функциям и пользователям, блокирует аномальные всплески и предлагает более дешёвую модель для типовых задач. Показывает стоимость одного ответа и одной фичи.",
+    features: ["Лимиты и квоты по проектам", "Учёт токенов по функциям", "Блокировка аномалий", "Рекомендации по замене модели"],
+    who: "Продукты с LLM-фичами и заметным счётом", stack: "Go, Redis, прокси к API моделей", mvp: "3 недели", c: "M", money: "$0,5 за 1000 запросов"
+  },
+  {
+    id: 53, cat: "ai", title: "Eval Harness",
+    tagline: "Качество ИИ-фичи измеряется, а не обсуждается",
+    desc: "Собирает наборы задач и эталонных ответов, автоматически оценивает ответы модели по критериям и строит сравнение версий. Показывает деградацию после смены промпта или модели.",
+    features: ["Наборы задач и эталонов", "Автооценка и ручная разметка", "Сравнение версий и моделей", "Отчёт с примерами провалов"],
+    who: "ML- и продуктовые команды с ИИ-функциями", stack: "Python, Postgres, LLM-as-judge", mvp: "4 недели", c: "L", money: "От $149 в месяц"
+  },
+  {
+    id: 54, cat: "ai", title: "Doc Extractor",
+    tagline: "PDF и сканы в аккуратный JSON по вашей схеме",
+    desc: "Извлекает из счетов, договоров и накладных поля по заданной схеме, отмечает неуверенные фрагменты и отправляет их на проверку человеку. Работает с таблицами и многостраничными документами.",
+    features: ["Схема полей и валидация", "Отметка низкой уверенности", "Очередь ручной проверки", "Экспорт в JSON/CSV/1С"],
+    who: "Бэк-офисы, логистика, бухгалтерия", stack: "Python, OCR, LLM API", mvp: "4–5 недель", c: "L", money: "$0,05 за документ"
+  },
+  {
+    id: 55, cat: "ai", title: "Meeting to Tickets",
+    tagline: "Из встречи сразу задачи с ответственными и сроками",
+    desc: "Слушает или читает расшифровку встречи, выделяет решения, задачи и риски, привязывает к проекту и создаёт тикеты. Не выдумывает поручения: спорные пункты отправляет на подтверждение.",
+    features: ["Выделение решений и задач", "Привязка к проекту и людям", "Черновики тикетов на подтверждение", "Связь с записью встречи"],
+    who: "Продуктовые и проектные команды", stack: "ASR, LLM API, Jira API", mvp: "3–4 недели", c: "M", money: "$8 за пользователя"
+  },
+  {
+    id: 56, cat: "ai", title: "Agent Guardrails",
+    tagline: "Агент не сделает лишнего — и это проверяемо",
+    desc: "Логирует действия автономных агентов, проверяет их по политикам и блокирует опасные операции вроде удаления или отправки денег. Даёт полный след решений для разбора.",
+    features: ["Политики на действия агента", "Блокировка до подтверждения", "Полный журнал шагов", "Разбор неудачных сессий"],
+    who: "Команды, запускающие агентов во внутренние системы", stack: "TypeScript, OpenTelemetry, Postgres", mvp: "4 недели", c: "L", money: "От $199 в месяц"
+  },
+  {
+    id: 57, cat: "ai", title: "RAG Inspector",
+    tagline: "Поиск по документам отвечает плохо — видно почему",
+    desc: "Показывает, какие фрагменты нашлись на вопрос, какие были отброшены и где ответ потерял смысл. Позволяет настроить разбиение и поиск без гадания.",
+    features: ["Трассировка поиска и ранжирования", "Сравнение стратегий разбиения", "Набор контрольных вопросов", "Отчёт о провалах по темам"],
+    who: "Команды внутренних ассистентов и баз знаний", stack: "Python, векторная БД, LangChain-совместимость", mvp: "3–4 недели", c: "M", money: "$99 за проект"
+  },
+  {
+    id: 58, cat: "ai", title: "Human Review Queue",
+    tagline: "Человек проверяет только то, что действительно требует внимания",
+    desc: "Маршрутизирует результаты ИИ на проверку по уровню уверенности и риску, балансирует нагрузку между проверяющими. Считает, сколько проверок реально изменили ответ.",
+    features: ["Сортировка по уверенности и риску", "Распределение между проверяющими", "Метрики исправлений", "Обучение на исправлениях"],
+    who: "Операционные команды с ИИ-обработкой", stack: "Python, Postgres, React", mvp: "3 недели", c: "M", money: "$5 за проверяющего"
+  },
+  {
+    id: 59, cat: "ai", title: "Model Router",
+    tagline: "Дешёвая модель для рутины, дорогая — для сложного",
+    desc: "Определяет сложность запроса и направляет его подходящей модели, кэширует похожие запросы и держит запасной провайдер. Снижает стоимость без заметной потери качества.",
+    features: ["Классификация сложности запроса", "Кэш и дедупликация", "Фолбэк между провайдерами", "A/B-сравнение качества"],
+    who: "Продукты с большим потоком ИИ-запросов", stack: "Go, Redis, API моделей", mvp: "3 недели", c: "M", money: "10% от сэкономленного"
+  },
+  {
+    id: 60, cat: "ai", title: "Synthetic User Tester",
+    tagline: "Сотня виртуальных пользователей проходит сценарий за ночь",
+    desc: "Запускает синтетических пользователей по сценариям продукта, фиксирует, где они застревают, и формирует отчёт о непонятных местах интерфейса. Дополняет, но не заменяет живые исследования.",
+    features: ["Сценарии с целями и ограничениями", "Запись шагов и точек отказа", "Отчёт о проблемах интерфейса", "Повторный прогон после правок"],
+    who: "Продуктовые команды до запуска фич", stack: "Playwright, LLM API, Python", mvp: "5 недель", c: "L", money: "$199 за проект"
+  },
+  {
+    id: 61, cat: "sec", title: "Dependency Fire Drill",
+    tagline: "Уязвимость в библиотеке — сразу видно, что сломается",
+    desc: "По CVE строит граф зависимостей и показывает, какие сервисы реально используют уязвимый код и какие вызовы до него доходят. Отделяет шумные алерты от настоящих.",
+    features: ["Граф зависимостей и вызовов", "Оценка достижимости уязвимости", "План обновления по сервисам", "Отчёт для security-ревью"],
+    who: "Security- и платформенные команды", stack: "Go, SBOM, графовый анализ", mvp: "5 недель", c: "L", money: "От $299 в месяц"
+  },
+  {
+    id: 62, cat: "sec", title: "Secrets Sweeper",
+    tagline: "Секреты в репозиториях и логах находятся до злоумышленника",
+    desc: "Сканирует код, историю коммитов, конфиги и логи на ключи, токены и пароли. Проверяет, активен ли найденный ключ, и выдаёт инструкцию по отзыву с приоритетом.",
+    features: ["Скан истории git и логов", "Проверка активности ключа", "Приоритет по типу секрета", "Инструкция по отзыву"],
+    who: "Компании с десятками репозиториев", stack: "Go, trufflehog-подход, Postgres", mvp: "3 недели", c: "M", money: "$149 за организацию"
+  },
+  {
+    id: 63, cat: "sec", title: "Access Review Studio",
+    tagline: "Ревью доступов раз в квартал перестаёт быть формальностью",
+    desc: "Собирает права из облака, SSO и внутренних систем в один список, показывает избыточные доступы и предлагает отзыв. Ведёт доказательства согласований для аудита.",
+    features: ["Свод прав по системам", "Подсказки об избыточных доступах", "Процесс подтверждения", "Пакет доказательств для аудита"],
+    who: "Компании с требованиями аудита и ISO", stack: "Python, API облаков, Postgres", mvp: "5 недель", c: "L", money: "$3 за пользователя в месяц"
+  },
+  {
+    id: 64, cat: "sec", title: "SBOM Reporter",
+    tagline: "Состав ПО для заказчика собирается за минуту",
+    desc: "Формирует SBOM по стандартным форматам из ваших сборок, проверяет лицензии и известные уязвимости, готовит отчёт для корпоративного заказчика. Обновляет документ при каждом релизе.",
+    features: ["SBOM в CycloneDX/SPDX", "Проверка лицензий", "Отчёт под требования заказчика", "Автообновление на релизе"],
+    who: "Разработчики ПО для крупных заказчиков", stack: "Python, Syft-подход, шаблоны документов", mvp: "3 недели", c: "M", money: "$199 за проект"
+  },
+  {
+    id: 65, cat: "sec", title: "Phishing Drill Lite",
+    tagline: "Учебная фишинговая кампания без сложной платформы",
+    desc: "Позволяет провести учебную рассылку внутри компании, собрать статистику переходов и сразу показать короткий обучающий экран. Не собирает пароли и не хранит лишние данные.",
+    features: ["Шаблоны учебных писем", "Статистика по отделам", "Обучающий экран после клика", "Отчёт без персональных данных"],
+    who: "Небольшие компании без security-отдела", stack: "Python, SMTP, Postgres", mvp: "2–3 недели", c: "S", money: "$5 за сотрудника в год"
+  },
+  {
+    id: 66, cat: "sec", title: "Policy Starter Kit",
+    tagline: "Политики информационной безопасности под вашу компанию",
+    desc: "Собирает комплект внутренних документов по безопасности и обработке данных из ответов на короткий опрос. Даёт черновики, которые остаётся согласовать с юристом, а не писать с нуля.",
+    features: ["Опрос о процессах и системах", "Комплект черновиков политик", "Чек-листы внедрения", "Обновления при изменении требований"],
+    who: "Компании без штатного compliance-специалиста", stack: "TypeScript, шаблоны DOCX", mvp: "3 недели", c: "M", money: "$490 за комплект"
+  },
+  {
+    id: 67, cat: "sec", title: "Incident Comms Kit",
+    tagline: "Что говорить клиентам при утечке — заранее написано",
+    desc: "Хранит согласованные шаблоны сообщений для разных типов инцидентов, помогает собрать факты и не сказать лишнего. Ведёт журнал коммуникаций и сроков уведомления.",
+    features: ["Шаблоны по типам инцидентов", "Чек-лист фактов и сроков", "Журнал коммуникаций", "Роли и ответственные"],
+    who: "Security- и PR-команды", stack: "TypeScript, Postgres", mvp: "2 недели", c: "S", money: "$99 за организацию"
+  },
+  {
+    id: 68, cat: "sec", title: "Vendor Risk Snapshot",
+    tagline: "Оценка подрядчика по безопасности за один вечер",
+    desc: "Отправляет подрядчику структурированный опрос, проверяет публичные сигналы и формирует оценку риска с рекомендациями по договору. Хранит историю переоценок.",
+    features: ["Опросник с ветвлением", "Публичные сигналы и утечки", "Оценка риска и условия договора", "История переоценок"],
+    who: "Закупки и ИБ при выборе SaaS", stack: "TypeScript, Postgres, отчёты PDF", mvp: "3 недели", c: "M", money: "$49 за проверку"
+  },
+  {
+    id: 69, cat: "sec", title: "Least Privilege Advisor",
+    tagline: "Права в облаке сужаются по фактическому использованию",
+    desc: "Собирает логи обращений к API, сравнивает выданные права с реально использованными и предлагает безопасную политику. Позволяет применить изменения с возможностью отката.",
+    features: ["Анализ использования прав", "Проект суженной политики", "Проверка на сломанные сценарии", "Откат изменений"],
+    who: "Облачные команды с широкими ролями", stack: "Python, CloudTrail, IAM-политики", mvp: "5 недель", c: "L", money: "От $299 в месяц"
+  },
+  {
+    id: 70, cat: "sec", title: "Retention Janitor",
+    tagline: "Данные удаляются по сроку, а не когда-нибудь",
+    desc: "Описывает сроки хранения для таблиц и файлов, находит просроченные данные и удаляет их по расписанию с журналом. Показывает, сколько данных и денег экономит каждая политика.",
+    features: ["Политики хранения по типам данных", "Поиск просроченных записей", "Удаление с подтверждением", "Журнал и экономия"],
+    who: "Компании с требованиями к хранению данных", stack: "Python, Postgres, S3", mvp: "3–4 недели", c: "M", money: "$149 за источник"
+  },
+  {
+    id: 71, cat: "pm", title: "Spec Linter",
+    tagline: "Требования проверяются на полноту до разработки",
+    desc: "Анализирует описание задачи и находит пробелы: нет критериев приёмки, не указаны ошибки и крайние случаи, противоречия с соседними требованиями. Задаёт вопросы до того, как команда начала работу.",
+    features: ["Проверка критериев приёмки", "Поиск противоречий", "Список уточняющих вопросов", "Шаблоны по типам задач"],
+    who: "Продакты, аналитики, тимлиды", stack: "LLM API, Jira/Confluence API", mvp: "3 недели", c: "M", money: "$7 за пользователя"
+  },
+  {
+    id: 72, cat: "pm", title: "Estimate Calibrator",
+    tagline: "Оценки становятся точнее после третьего спринта",
+    desc: "Сравнивает плановые и фактические оценки по типам задач и людям, показывает систематический сдвиг и предлагает поправочные коэффициенты. Не оценивает людей, а калибрует процесс.",
+    features: ["Сравнение план/факт по типам задач", "Поправочные коэффициенты", "Динамика точности по командам", "Предупреждение о рисках срока"],
+    who: "Тимлиды и PMO", stack: "Python, Jira API, Postgres", mvp: "3 недели", c: "M", money: "$5 за пользователя"
+  },
+  {
+    id: 73, cat: "pm", title: "Meeting Cost Meter",
+    tagline: "Стоимость встречи видна до её начала",
+    desc: "Считает стоимость встречи по составу участников и длительности, показывает её рядом с приглашением. Помогает сокращать состав и продолжительность без административного давления.",
+    features: ["Расчёт по ставкам и времени", "Показ стоимости в приглашении", "Сводка по отделам", "Рекомендации по формату"],
+    who: "Компании, где встречи съедают день", stack: "Google/Outlook API, TypeScript", mvp: "1–2 недели", c: "S", money: "$2 за пользователя"
+  },
+  {
+    id: 74, cat: "pm", title: "Roadmap Consistency",
+    tagline: "Роадмап не противоречит ресурсам и обещаниям",
+    desc: "Проверяет план по срокам, загрузке команд и зависимостям, находит перегрузку и параллельные блокеры. Показывает, какие обещания клиентам уже невыполнимы при текущем темпе.",
+    features: ["Проверка загрузки по командам", "Карта зависимостей", "Прогноз срыва сроков", "Сверка с обещаниями клиентам"],
+    who: "Продуктовые директора и PMO", stack: "TypeScript, Postgres, интеграции трекеров", mvp: "4 недели", c: "L", money: "$12 за пользователя"
+  },
+  {
+    id: 75, cat: "pm", title: "Decision Log",
+    tagline: "Почему решили именно так — находится за секунды",
+    desc: "Ведёт архитектурные и продуктовые решения в структурированном виде: контекст, варианты, выбор, последствия. Позволяет найти все решения по теме и увидеть, какие из них устарели.",
+    features: ["Шаблон решения (ADR)", "Поиск по контексту и тегам", "Статусы и пересмотр", "Ссылки на задачи и обсуждения"],
+    who: "Инженерные команды и архитекторы", stack: "TypeScript, Markdown, SQLite", mvp: "2 недели", c: "S", money: "Open-source + $4 за пользователя"
+  },
+  {
+    id: 76, cat: "pm", title: "Scope Creep Alarm",
+    tagline: "Задача тихо выросла вдвое — это замечают",
+    desc: "Сравнивает исходное описание и критерии с текущим состоянием задачи, помечает добавленные требования и оценивает прирост работы. Показывает, кто и когда расширил объём.",
+    features: ["Diff описания задачи", "Оценка прироста объёма", "История изменений требований", "Предупреждение тимлиду"],
+    who: "Проектные менеджеры и подрядчики", stack: "LLM API, Jira API, Postgres", mvp: "3 недели", c: "M", money: "$6 за пользователя"
+  },
+  {
+    id: 77, cat: "pm", title: "Dependency Radar",
+    tagline: "Межкомандные блокеры видны раньше срока",
+    desc: "Строит граф зависимостей между задачами команд, находит цепочки, где задержка одного звена сдвигает релиз. Показывает, кому нужно договориться на этой неделе.",
+    features: ["Граф зависимостей задач", "Расчёт влияния задержки", "Список договорённостей на неделю", "История срывов"],
+    who: "Программы из нескольких команд", stack: "Python, Jira API, графовая БД", mvp: "4 недели", c: "L", money: "$9 за пользователя"
+  },
+  {
+    id: 78, cat: "pm", title: "Feedback Tagger",
+    tagline: "Обратная связь раскладывается по продукту сама",
+    desc: "Собирает отзывы из чатов, почты, стора и интервью, размечает по темам, сегментам и эмоциям. Позволяет за минуту ответить, сколько клиентов просят конкретную функцию.",
+    features: ["Импорт из нескольких каналов", "Темы и сегменты", "Поиск цитат по теме", "Экспорт в роадмап"],
+    who: "Продакты и UX-исследователи", stack: "Python, LLM API, Postgres", mvp: "3 недели", c: "M", money: "$79 за проект"
+  },
+  {
+    id: 79, cat: "pm", title: "Launch Checklist OS",
+    tagline: "Запуск фичи не забывает про поддержку и аналитику",
+    desc: "Ведёт чек-лист запуска по типам изменений: мониторинг, документация, обучение поддержки, аналитика, откат. Напоминает владельцам и фиксирует готовность каждого пункта.",
+    features: ["Шаблоны чек-листов по типу релиза", "Ответственные и сроки", "Блокировка запуска без критичных пунктов", "История запусков"],
+    who: "Продуктовые команды с частыми релизами", stack: "TypeScript, Postgres", mvp: "2 недели", c: "S", money: "$4 за пользователя"
+  },
+  {
+    id: 80, cat: "pm", title: "Retro Analyzer",
+    tagline: "Ретро не повторяется каждый спринт с нуля",
+    desc: "Собирает записи ретро, группирует проблемы и отслеживает, какие действия действительно выполняются. Показывает повторяющиеся причины и команды, где договорённости не доходят до дела.",
+    features: ["База проблем и действий", "Проверка выполнения действий", "Повторяющиеся причины", "Динамика по спринтам"],
+    who: "Скрам-мастера и тимлиды", stack: "TypeScript, Postgres", mvp: "2–3 недели", c: "S", money: "$3 за пользователя"
+  },
+  {
+    id: 81, cat: "docs", title: "Docs Freshness Bot",
+    tagline: "Документация устаревает вместе с кодом — и это видно",
+    desc: "Связывает страницы документации с файлами кода и изменениями API, помечает устаревшие разделы и создаёт задачи на обновление. Показывает, какие страницы читают чаще всего и насколько они свежи.",
+    features: ["Связка страниц и кода", "Оценка устаревания", "Задачи авторам", "Статистика чтения"],
+    who: "Команды с внешней документацией и API", stack: "Python, git, Confluence/Notion API", mvp: "3 недели", c: "M", money: "$99 за проект"
+  },
+  {
+    id: 82, cat: "docs", title: "Onboarding Path Builder",
+    tagline: "Первый месяц новичка собран из реальных задач",
+    desc: "Строит персональный план онбординга: что прочитать, что запустить, какие задачи взять первыми. Адаптируется по роли и отмечает, где новичок застрял дольше обычного.",
+    features: ["План по роли и стеку", "Первые задачи с наставником", "Отметки прогресса", "Сбор проблем онбординга"],
+    who: "Тимлиды и HR инженерных команд", stack: "TypeScript, Postgres, LMS-интеграции", mvp: "3 недели", c: "M", money: "$5 за сотрудника"
+  },
+  {
+    id: 83, cat: "docs", title: "Code Walkthrough Studio",
+    tagline: "Экскурсия по незнакомому коду вместо чтения 200 файлов",
+    desc: "Строит упорядоченный тур по ключевым файлам с пояснениями: точка входа, поток данных, где менять. Работает по репозиторию и обновляется при значимых изменениях.",
+    features: ["Автоматический порядок изучения", "Пояснения к ключевым местам", "Ссылки на строки кода", "Тур по конкретной функции"],
+    who: "Новые разработчики и аудит наследия", stack: "tree-sitter, LLM API, TypeScript", mvp: "4 недели", c: "L", money: "$8 за разработчика"
+  },
+  {
+    id: 84, cat: "docs", title: "Wiki Answers",
+    tagline: "Ответ из вики с цитатой и ссылкой, а не догадка",
+    desc: "Ищет по внутренней базе знаний и отвечает строго найденными фрагментами со ссылками. Если ответа нет, честно показывает близкие страницы и предлагает создать статью.",
+    features: ["Поиск с цитатами и ссылками", "Отказ при отсутствии ответа", "Очередь отсутствующих статей", "Права доступа по разделам"],
+    who: "Компании с большой внутренней вики", stack: "Python, эмбеддинги, Confluence API", mvp: "3 недели", c: "M", money: "$6 за пользователя"
+  },
+  {
+    id: 85, cat: "docs", title: "Screenshot Updater",
+    tagline: "Скриншоты в инструкциях не отстают от интерфейса",
+    desc: "Находит скриншоты в документации, сверяет их с текущим интерфейсом и помечает устаревшие. Умеет переснять кадр по тому же сценарию и подсветить изменения.",
+    features: ["Поиск скриншотов в документах", "Сверка с текущим UI", "Автопересъёмка по сценарию", "Отметка изменений для автора"],
+    who: "Технические писатели и поддержка", stack: "Playwright, CV-сравнение, Python", mvp: "4 недели", c: "L", money: "$149 за проект"
+  },
+  {
+    id: 86, cat: "docs", title: "Term Dictionary",
+    tagline: "Внутренний глоссарий, который понимают и люди, и поиск",
+    desc: "Собирает термины компании и продукта с определениями, синонимами и запрещёнными вариантами. Подсвечивает расхождения в документации и помогает новичкам говорить на одном языке.",
+    features: ["Термины с синонимами", "Проверка текстов на расхождения", "Ссылки из документов", "Импорт из существующих вики"],
+    who: "Компании с большим словарём продукта", stack: "TypeScript, Postgres, API", mvp: "2–3 недели", c: "S", money: "$3 за пользователя"
+  },
+  {
+    id: 87, cat: "docs", title: "Microlearning Feed",
+    tagline: "Пять минут в день вместо трёхчасового курса",
+    desc: "Собирает короткие карточки по внутренним технологиям, процессам и безопасноти, подстраивает сложность под роль. Отслеживает, что действительно запомнилось, а не что пролистали.",
+    features: ["Карточки по 5 минут", "Адаптация под роль", "Проверка знаний", "Отчёт по темам"],
+    who: "Инженерные команды и отделы обучения", stack: "TypeScript, Postgres, SRS-алгоритм", mvp: "3 недели", c: "M", money: "$4 за сотрудника"
+  },
+  {
+    id: 88, cat: "docs", title: "Interview Kit Builder",
+    tagline: "Техсобесы сравнимы между кандидатами и интервьюерами",
+    desc: "Собирает наборы задач и вопросов под уровень, генерирует оценочные листы и следит за балансом тем. Помогает не спрашивать одно и то же и снижает влияние случайности.",
+    features: ["Банк задач с калибровкой", "Оценочные листы по критериям", "Случайная выборка под уровень", "Отчёт по качеству вопросов"],
+    who: "Инженерные менеджеры и HR", stack: "TypeScript, Postgres", mvp: "3 недели", c: "M", money: "$99 в месяц за команду"
+  },
+  {
+    id: 89, cat: "docs", title: "Postmortem Library",
+    tagline: "Разборы инцидентов превращаются в знания",
+    desc: "Индексирует постмортемы по причинам, сервисам и исправлениям, показывает повторяющиеся сценарии и незакрытые действия. Позволяет перед релизом посмотреть, что уже ломалось в этом модуле.",
+    features: ["Поиск по причинам и сервисам", "Повторяющиеся сценарии", "Контроль закрытия действий", "Связка с релизами"],
+    who: "SRE и инженерные руководители", stack: "Python, Postgres, полнотекстовый поиск", mvp: "2–3 недели", c: "S", money: "$79 за команду"
+  },
+  {
+    id: 90, cat: "docs", title: "Docs from Tests",
+    tagline: "Примеры API в документации берутся из тестов",
+    desc: "Извлекает реальные запросы и ответы из интеграционных тестов и вставляет их в документацию как примеры. Устаревший пример ломает тест, а не доверие клиента.",
+    features: ["Извлечение примеров из тестов", "Вставка в документацию", "Проверка актуальности", "Поддержка OpenAPI"],
+    who: "API-команды и технические писатели", stack: "Python, pytest-плагин, Markdown", mvp: "2–3 недели", c: "S", money: "Open-core + $49"
+  },
+  {
+    id: 91, cat: "internal", title: "Asset Tracker Lite",
+    tagline: "Ноутбуки и лицензии не теряются при увольнениях",
+    desc: "Учёт техники и доступов по сотрудникам: что выдано, когда, кому передано, что вернули. Напоминает о возврате при офбординге и показывает историю устройства.",
+    features: ["Учёт техники и серийных номеров", "Привязка к сотруднику", "Чек-лист выдачи и возврата", "История перемещений"],
+    who: "IT-отделы компаний 30–300 человек", stack: "TypeScript, Postgres, QR-коды", mvp: "3 недели", c: "M", money: "$2 за устройство"
+  },
+  {
+    id: 92, cat: "internal", title: "SaaS License Auditor",
+    tagline: "За подписки, которыми не пользуются, больше не платят",
+    desc: "Собирает подписки из счетов и почты, сопоставляет с активностью сотрудников и показывает неиспользуемые места. Помогает отключить лишнее до очередного продления.",
+    features: ["Инвентаризация подписок", "Активность по SSO и почте", "Прогноз продлений", "Отчёт по экономии"],
+    who: "IT- и финансовые директора небольших компаний", stack: "Python, SSO-логи, Postgres", mvp: "3–4 недели", c: "M", money: "15% от экономии за год"
+  },
+  {
+    id: 93, cat: "internal", title: "On-call Pay Calculator",
+    tagline: "Дежурства считаются в деньгах без ручных таблиц",
+    desc: "Собирает фактические дежурства и вызовы, применяет правила оплаты и формирует расчёт для бухгалтерии. Учитывает ночные, выходные и переработки по локальным правилам.",
+    features: ["Импорт графика дежурств", "Правила оплаты и коэффициенты", "Расчёт по месяцам", "Экспорт для бухгалтерии"],
+    who: "IT-компании с доплатами за дежурства", stack: "Python, Postgres, XLSX-экспорт", mvp: "3 недели", c: "M", money: "$2 за сотрудника"
+  },
+  {
+    id: 94, cat: "internal", title: "Hardware Request Flow",
+    tagline: "Заявка на технику не теряется в переписке",
+    desc: "Оформляет заявку на оборудование с обоснованием, согласованием бюджета и статусом заказа. Показывает, где застряла заявка и сколько времени она идёт в среднем.",
+    features: ["Форма заявки с обоснованием", "Согласование по сумме", "Статусы и сроки", "Метрики по закупкам"],
+    who: "IT-отделы и офис-менеджеры", stack: "TypeScript, Postgres", mvp: "2–3 недели", c: "S", money: "$1 за заявку"
+  },
+  {
+    id: 95, cat: "internal", title: "Vendor Invoice Checker",
+    tagline: "Счёт подрядчика сверяется с договором автоматически",
+    desc: "Сравнивает счёт с условиями договора: ставки, объём часов, НДС, реквизиты и сроки. Помечает расхождения и формирует вопросы до оплаты.",
+    features: ["Извлечение условий из договора", "Сверка позиций и сумм", "Проверка реквизитов", "Список расхождений"],
+    who: "Финансы и закупки в IT", stack: "Python, OCR, LLM API", mvp: "4 недели", c: "L", money: "$0,5 за счёт"
+  },
+  {
+    id: 96, cat: "internal", title: "Internal Tool Marketplace",
+    tagline: "Внутренние сервисы компании находятся в одном каталоге",
+    desc: "Каталог внутренних инструментов с описанием, владельцем, статусом поддержки и инструкцией запуска. Помогает не писать пятый генератор отчётов и находить существующие решения.",
+    features: ["Каталог с поиском", "Владелец и статус", "Инструкция и доступ", "Запросы на новые инструменты"],
+    who: "Компании от 100 инженеров", stack: "TypeScript, Postgres, SSO", mvp: "3 недели", c: "M", money: "Внутренний проект или $3 за пользователя"
+  },
+  {
+    id: 97, cat: "internal", title: "Shadow IT Finder",
+    tagline: "Несогласованные сервисы видны до инцидента",
+    desc: "Анализирует DNS и SSO-логи, находит используемые, но не согласованные сервисы, и показывает, какие данные туда уходят. Помогает легализовать нужное и закрыть опасное.",
+    features: ["Поиск неучтённых сервисов", "Оценка риска по данным", "Список владельцев", "Процесс легализации"],
+    who: "ИБ и IT-директора", stack: "Go, DNS-логи, Postgres", mvp: "4 недели", c: "L", money: "От $249 в месяц"
+  },
+  {
+    id: 98, cat: "internal", title: "Timezone Meeting Planner",
+    tagline: "Встреча в удобное время для всех, а не для организатора",
+    desc: "Показывает пересечение рабочих часов участников, учитывает праздники и личные ограничения, предлагает ближайшие окна. Помечает, кому эта встреча будет ночной.",
+    features: ["Пересечение рабочих окон", "Учёт праздников стран", "Пометка неудобных слотов", "Ротация времени встреч"],
+    who: "Распределённые команды", stack: "TypeScript, календарные API", mvp: "1–2 недели", c: "S", money: "$2 за пользователя"
+  },
+  {
+    id: 99, cat: "internal", title: "Contractor Onboarding Kit",
+    tagline: "Подрядчик получает доступ ровно к тому, что нужно",
+    desc: "Формирует пакет онбординга для внешнего исполнителя: доступы с ограничением по сроку, NDA, инструкции и контакт. Автоматически отзывает доступы по окончании договора.",
+    features: ["Шаблоны доступов с TTL", "Сбор документов", "Чек-лист запуска", "Автоотзыв по сроку"],
+    who: "Компании с внешними командами", stack: "TypeScript, SSO API, Postgres", mvp: "3 недели", c: "M", money: "$5 за подрядчика"
+  },
+  {
+    id: 100, cat: "internal", title: "IT Budget vs Actual",
+    tagline: "Бюджет IT расходуется предсказуемо",
+    desc: "Сводит план и факт по статьям: облако, подписки, железо, подрядчики, зарплаты. Показывает перерасход по конкретным сервисам и прогноз до конца года.",
+    features: ["План и факт по статьям", "Прогноз до конца года", "Разбивка по сервисам", "Алерты перерасхода"],
+    who: "IT- и финансовые директора", stack: "TypeScript, Postgres, банковские выписки", mvp: "3–4 недели", c: "M", money: "$199 за организацию"
+  }
+];
+</script>
+<script>(function () {
+  "use strict";
+
+  var ideas = window.IDEAS || [];
+  var categories = window.CATEGORIES || [];
+  var catById = {};
+  categories.forEach(function (c) { catById[c.id] = c; });
+
+  var state = { q: "", cat: "", cx: "all", sort: "id", favOnly: false, favs: loadFavs() };
+  var currentId = null;
+  var lastFocus = null;
+  var closeTimer = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $("grid");
+  var empty = $("empty");
+  var countEl = $("result-count");
+  var searchEl = $("search");
+  var chipsEl = $("chips");
+  var sortEl = $("sort");
+  var favBtn = $("fav");
+  var drawer = $("drawer");
+  var drawerBody = $("drawer-body");
+  var drawerId = $("drawer-id");
+  var scrim = $("scrim");
+
+  var CX_LABEL = { S: "простая", M: "средняя", L: "сложная" };
+  var CX_ORDER = { S: 0, M: 1, L: 2 };
+
+  function loadFavs() {
+    try {
+      var raw = localStorage.getItem("ideas.favs.v1");
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveFavs() {
+    try {
+      localStorage.setItem("ideas.favs.v1", JSON.stringify(Array.from(state.favs)));
+    } catch (e) { /* приватный режим: избранное живёт до перезагрузки */ }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+
+  function pad(n) { return String(n).padStart(3, "0"); }
+
+  function matches(idea) {
+    if (state.cat && idea.cat !== state.cat) return false;
+    if (state.cx !== "all" && idea.c !== state.cx) return false;
+    if (state.favOnly && !state.favs.has(idea.id)) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var cat = catById[idea.cat];
+    var hay = [
+      idea.title, idea.tagline, idea.desc, idea.stack, idea.who,
+      cat ? cat.name : ""
+    ].concat(idea.features).join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
+  }
+
+  function visible() {
+    var list = ideas.filter(matches);
+    list.sort(function (a, b) {
+      if (state.sort === "simple") return CX_ORDER[a.c] - CX_ORDER[b.c] || a.id - b.id;
+      if (state.sort === "hard") return CX_ORDER[b.c] - CX_ORDER[a.c] || a.id - b.id;
+      if (state.sort === "alpha") return a.title.localeCompare(b.title, "ru");
+      return a.id - b.id;
+    });
+    return list;
+  }
+
+  function cardHTML(idea) {
+    var cat = catById[idea.cat];
+    return (
+      '<article class="card" role="button" tabindex="0" data-id="' + idea.id + '" ' +
+        'style="--c:' + cat.color + '" aria-label="' + esc(idea.title + " — " + idea.tagline) + '">' +
+        '<div class="card__top">' +
+          '<span class="card__cat"><i aria-hidden="true"></i>' + esc(cat.name) + '</span>' +
+          '<span class="card__num">№ ' + pad(idea.id) + '</span>' +
+        '</div>' +
+        '<h2>' + esc(idea.title) + '</h2>' +
+        '<p class="card__tagline">' + esc(idea.tagline) + '</p>' +
+        '<div class="card__foot">' +
+          '<span class="badge badge--' + idea.c + '">' + idea.c + '</span>' +
+          '<span>MVP ' + esc(idea.mvp) + '</span>' +
+          (state.favs.has(idea.id) ? '<span class="card__star" title="В избранном">★</span>' : "") +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function renderChips() {
+    var html = '<button type="button" class="chip" data-cat="" ' +
+      'aria-pressed="' + (state.cat === "" ? "true" : "false") + '">Все <span>' + ideas.length + '</span></button>';
+    categories.forEach(function (c) {
+      var n = ideas.filter(function (i) { return i.cat === c.id; }).length;
+      html += '<button type="button" class="chip" data-cat="' + c.id + '" style="--c:' + c.color + '" ' +
+        'aria-pressed="' + (state.cat === c.id ? "true" : "false") + '">' +
+        '<i aria-hidden="true"></i>' + esc(c.name) + ' <span>' + n + '</span></button>';
+    });
+    chipsEl.innerHTML = html;
+  }
+
+  function render() {
+    var list = visible();
+    grid.innerHTML = list.map(cardHTML).join("");
+    empty.hidden = list.length !== 0;
+    countEl.textContent = "Найдено: " + list.length;
+    $("favCount").textContent = state.favs.size;
+    $("favFilter").setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+    Array.prototype.forEach.call(chipsEl.children, function (chip) {
+      var on = (chip.getAttribute("data-cat") || "") === state.cat;
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (currentId && !list.some(function (i) { return i.id === currentId; })) {
+      closeDrawer();
+    }
+    if (currentId) {
+      var idea = byId(currentId);
+      if (idea) paintDrawer(idea, list);
+    }
+  }
+
+  function byId(id) {
+    return ideas.filter(function (i) { return i.id === id; })[0] || null;
+  }
+
+  function paintDrawer(idea, list) {
+    var cat = catById[idea.cat];
+    var fav = state.favs.has(idea.id);
+    drawerId.textContent = "№ " + pad(idea.id) + " / 100";
+    drawer.style.setProperty("--c", cat.color);
+    favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
+    favBtn.title = fav ? "Убрать из избранного" : "Добавить в избранное";
+    favBtn.style.color = fav ? "#ff8a1f" : "";
+    favBtn.querySelector("path").setAttribute("fill", fav ? "currentColor" : "none");
+
+    var idx = list.findIndex(function (i) { return i.id === idea.id; });
+    var prev = idx > 0 ? list[idx - 1] : list[list.length - 1];
+    var next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : list[0];
+
+    drawerBody.innerHTML =
+      '<div class="drawer__cat" style="--c:' + cat.color + '"><i aria-hidden="true"></i>' + esc(cat.name) + '</div>' +
+      '<h2 id="drawer-title">' + esc(idea.title) + '</h2>' +
+      '<p class="drawer__tagline">' + esc(idea.tagline) + '</p>' +
+      '<p class="drawer__desc">' + esc(idea.desc) + '</p>' +
+      '<h3>Что делает</h3>' +
+      '<ul class="features">' + idea.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul>' +
+      '<h3>Параметры</h3>' +
+      '<dl class="meta">' +
+        '<div><dt>Кому</dt><dd>' + esc(idea.who) + '</dd></div>' +
+        '<div><dt>Стек</dt><dd>' + esc(idea.stack) + '</dd></div>' +
+        '<div><dt>MVP</dt><dd>' + esc(idea.mvp) + '</dd></div>' +
+        '<div><dt>Сложность</dt><dd>' + idea.c + ' — ' + CX_LABEL[idea.c] + '</dd></div>' +
+        '<div><dt>Монетизация</dt><dd>' + esc(idea.money) + '</dd></div>' +
+      '</dl>' +
+      '<div class="drawer__actions">' +
+        '<button class="ctl-btn ctl-btn--accent" type="button" id="drawer-fav">' +
+          (fav ? "В избранном" : "В избранное") + '</button>' +
+        '<button class="ctl-btn" type="button" id="drawer-copy">Скопировать идею</button>' +
+      '</div>' +
+      '<div class="drawer__nav">' +
+        '<button type="button" id="prev" aria-label="Предыдущая идея">← ' + esc(prev.title) + '</button>' +
+        '<button type="button" id="next" aria-label="Следующая идея">' + esc(next.title) + ' →</button>' +
+      '</div>';
+
+    $("drawer-fav").addEventListener("click", function () { toggleFav(idea.id); });
+    $("drawer-copy").addEventListener("click", function () { copyIdea(idea); });
+    $("prev").addEventListener("click", function () { openIdea(prev.id); });
+    $("next").addEventListener("click", function () { openIdea(next.id); });
+  }
+
+  function copyIdea(idea) {
+    var text = idea.title + " — " + idea.tagline + "\n\n" + idea.desc + "\n\nФункции:\n- " +
+      idea.features.join("\n- ") + "\n\nКому: " + idea.who + "\nСтек: " + idea.stack +
+      "\nMVP: " + idea.mvp + "\nСложность: " + idea.c + "\nМонетизация: " + idea.money;
+    var btn = $("drawer-copy");
+    var done = function () {
+      btn.textContent = "Скопировано";
+      window.setTimeout(function () { btn.textContent = "Скопировать идею"; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* копирование недоступно */ }
+    document.body.removeChild(ta);
+  }
+
+  function toggleFav(id) {
+    if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+    saveFavs();
+    render();
+  }
+
+  function openIdea(id) {
+    var idea = byId(id);
+    if (!idea) return;
+    if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
+    currentId = id;
+    if (!lastFocus) lastFocus = document.activeElement;
+    paintDrawer(idea, visible());
+    scrim.hidden = false;
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("drawer-open");
+    $("close").focus();
+  }
+
+  function closeDrawer() {
+    if (!currentId && drawer.getAttribute("aria-hidden") === "true") return;
+    currentId = null;
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+    closeTimer = window.setTimeout(function () { scrim.hidden = true; }, 260);
+    if (lastFocus && lastFocus.focus) {
+      lastFocus.focus();
+      lastFocus = null;
+    }
+  }
+
+  grid.addEventListener("click", function (e) {
+    var card = e.target.closest(".card");
+    if (card) openIdea(Number(card.getAttribute("data-id")));
+  });
+
+  grid.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var card = e.target.closest(".card");
+    if (!card) return;
+    e.preventDefault();
+    openIdea(Number(card.getAttribute("data-id")));
+  });
+
+  chipsEl.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    var val = chip.getAttribute("data-cat") || "";
+    state.cat = state.cat === val ? "" : val;
+    render();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cx]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.cx = btn.getAttribute("data-cx");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-cx]"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  searchEl.addEventListener("input", function () {
+    state.q = searchEl.value;
+    render();
+  });
+
+  sortEl.addEventListener("change", function () {
+    state.sort = sortEl.value;
+    render();
+  });
+
+  $("favFilter").addEventListener("click", function () {
+    state.favOnly = !state.favOnly;
+    render();
+  });
+
+  $("random").addEventListener("click", function () {
+    var list = visible();
+    if (!list.length) list = ideas;
+    openIdea(list[Math.floor(Math.random() * list.length)].id);
+  });
+
+  $("reset").addEventListener("click", function () {
+    state.q = "";
+    state.cat = "";
+    state.cx = "all";
+    state.favOnly = false;
+    state.sort = "id";
+    searchEl.value = "";
+    sortEl.value = "id";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cx]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-cx") === "all" ? "true" : "false");
+    });
+    render();
+    searchEl.focus();
+  });
+
+  $("close").addEventListener("click", closeDrawer);
+  scrim.addEventListener("click", closeDrawer);
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    var typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
+    if (e.key === "Escape" && currentId) {
+      closeDrawer();
+      return;
+    }
+    if (e.key === "/" && !typing && !currentId) {
+      e.preventDefault();
+      searchEl.focus();
+    }
+    if (currentId && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !typing) {
+      var list = visible();
+      if (!list.length) return;
+      var idx = list.findIndex(function (i) { return i.id === currentId; });
+      var target = e.key === "ArrowRight" ? list[(idx + 1) % list.length] : list[(idx - 1 + list.length) % list.length];
+      e.preventDefault();
+      openIdea(target.id);
+    }
+  });
+
+  drawer.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var focusables = drawer.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  renderChips();
+  render();
+})();
+</script>
+</body>
+</html>
