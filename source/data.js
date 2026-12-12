@@ -1,14 +1,14 @@
 window.CATEGORIES = [
-  { id: "dev", name: "Разработка и код", short: "код", color: "#1f4fff" },
-  { id: "qa", name: "Тестирование и качество", short: "QA", color: "#0f9d8a" },
-  { id: "ops", name: "DevOps и инфраструктура", short: "ops", color: "#8a5cf6" },
-  { id: "data", name: "Данные и аналитика", short: "data", color: "#d97706" },
-  { id: "support", name: "Поддержка и клиенты", short: "саппорт", color: "#e0507a" },
-  { id: "ai", name: "ИИ и автоматизация", short: "AI", color: "#2f7d32" },
-  { id: "sec", name: "Безопасность и комплаенс", short: "security", color: "#b42318" },
-  { id: "pm", name: "Проекты и продукт", short: "PM", color: "#0e7490" },
-  { id: "docs", name: "Знания и обучение", short: "docs", color: "#6d5bb8" },
-  { id: "internal", name: "Внутренние сервисы IT", short: "IT-сервис", color: "#7c6a55" }
+  { id: "dev", name: "Код и ревью", short: "код", color: "#1f4fff", blurb: "Ревью, миграции, контракты API — всё, что делает код предсказуемым." },
+  { id: "qa", name: "Тесты и качество", short: "QA", color: "#0f9d8a", blurb: "Флаки, покрытие, визуальные регрессии и данные для тестов." },
+  { id: "ops", name: "Инфраструктура", short: "ops", color: "#8a5cf6", blurb: "Кластеры, пайплайны, инциденты и бэкапы без ночных сюрпризов." },
+  { id: "data", name: "Данные и метрики", short: "data", color: "#d97706", blurb: "Метрики, витрины, стоимость хранилища и вопросы к цифрам." },
+  { id: "support", name: "Поддержка", short: "саппорт", color: "#e0507a", blurb: "Тикеты, SLA, макросы и обратная связь, которую слышно." },
+  { id: "ai", name: "ИИ и автоматизация", short: "AI", color: "#2f7d32", blurb: "Промпты как код, стоимость моделей и качество ответов." },
+  { id: "sec", name: "Безопасность", short: "security", color: "#b42318", blurb: "Уязвимости, секреты, доступы и отчёты для аудита." },
+  { id: "pm", name: "Продукт и проекты", short: "PM", color: "#0e7490", blurb: "Требования, оценки, зависимости и решения, которые не теряются." },
+  { id: "docs", name: "Знания и документация", short: "docs", color: "#6d5bb8", blurb: "Документация, онбординг и знания, которые не устаревают." },
+  { id: "internal", name: "Внутренние сервисы", short: "IT-сервис", color: "#7c6a55", blurb: "Техника, лицензии, подрядчики и бюджет IT." }
 ];
 
 window.IDEAS = [

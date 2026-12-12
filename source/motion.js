@@ -3,34 +3,28 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- интро ---------- */
-  var intro = document.getElementById("intro");
-  var seen = false;
-  try { seen = sessionStorage.getItem("ideas.intro") === "1"; } catch (e) { seen = false; }
+  /* ---------- прогресс прокрутки ---------- */
+  var bar = document.getElementById("progress");
+  var ticking = false;
 
-  function closeIntro() {
-    if (!intro || intro.classList.contains("is-done")) return;
-    intro.classList.add("is-done");
-    window.setTimeout(function () {
-      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-    }, 420);
-    try { sessionStorage.setItem("ideas.intro", "1"); } catch (e) { /* без хранилища интро просто повторится */ }
+  function paintProgress() {
+    ticking = false;
+    if (!bar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
   }
 
-  if (intro) {
-    if (seen || reduce) {
-      intro.parentNode.removeChild(intro);
-      intro = null;
-    } else {
-      window.setTimeout(closeIntro, 1500);
-      document.addEventListener("click", closeIntro, true);
-      document.addEventListener("keydown", closeIntro, true);
-      window.addEventListener("wheel", closeIntro, { passive: true, once: true });
-      window.addEventListener("touchstart", closeIntro, { passive: true, once: true });
-      var skip = document.getElementById("intro-skip");
-      if (skip) skip.addEventListener("click", closeIntro);
-    }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(paintProgress);
   }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paintProgress();
 
   /* ---------- частицы ---------- */
   var canvas = document.getElementById("particles");
@@ -150,9 +144,4 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop(); else start();
   });
-
-  if (dark.addEventListener) {
-    dark.addEventListener("change", function () { if (reduce) { stop(); frame(); stop(); } });
-  }
 })();
-

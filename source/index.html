@@ -1,26 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 идей продуктов для IT — каталог с промптами</title>
-<meta name="description" content="Сто идей программ для работы в IT: что болит, с чего начать, как измерить результат и готовый промпт для нейросети под каждую задачу.">
+<title>100 идей для IT — от ревью до бэкапов</title>
+<meta name="description" content="Сто небольших продуктов для тех, кто делает IT: код, тесты, инфраструктура, данные, поддержка, ИИ, безопасность. У каждой идеи — первый шаг, метрика успеха и готовый промпт для нейросети.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2ec">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0c13">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__inner">
-    <span class="intro__num">100</span>
-    <p class="intro__text">идей, которые чинят<br>будни в IT</p>
-    <span class="intro__line" aria-hidden="true"></span>
-    <button class="intro__skip" type="button" id="intro-skip">пропустить</button>
-  </div>
-</div>
-
 <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap topbar__inner">
@@ -29,30 +21,53 @@
       Идейник
     </a>
     <nav class="topnav" aria-label="Разделы">
+      <a href="#about">О каталоге</a>
+      <a href="#directions">Направления</a>
       <a href="#ideas">Идеи</a>
-      <a href="#how">Как пользоваться</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero wrap">
-    <div class="hero__main">
-      <p class="eyebrow">каталог маленьких продуктов</p>
-      <h1>Сто идей, которые <em>чинят</em> будни в IT</h1>
-      <p class="hero__lead">Не список стартапов на миллиард. Сто небольших инструментов против реальных раздражителей: ревью на три дня, тесты, падающие через раз, документация, которую никто не читает, и счёт за кластер, который никто не понимает.</p>
-      <div class="hero__actions">
-        <a class="ctl-btn ctl-btn--accent ctl-btn--lg" href="#ideas">Смотреть идеи</a>
-        <button class="ctl-btn ctl-btn--lg" type="button" id="hero-random">Мне повезёт</button>
+  <section class="intro" id="intro">
+    <div class="intro__inner wrap">
+      <div class="intro__copy">
+        <p class="eyebrow">сто поводов что-то собрать</p>
+        <h1 class="intro__title">Идеи, которые <em>чинят</em> будни в&nbsp;IT</h1>
+        <p class="hero__lead">Сто небольших инструментов против настоящих раздражителей: ревью на три дня, тесты, падающие через раз, документация, которую никто не читает, и счёт за кластер, который никто не понимает.</p>
+        <div class="hero__actions">
+          <a class="ctl-btn ctl-btn--accent ctl-btn--lg" href="#ideas">Смотреть идеи</a>
+          <button class="ctl-btn ctl-btn--lg" type="button" id="hero-random">Мне повезёт</button>
+        </div>
+        <ul class="stats">
+          <li><b>100</b> идей</li>
+          <li><b>10</b> направлений</li>
+          <li><b>100</b> промптов</li>
+        </ul>
       </div>
-      <ul class="stats">
-        <li><b>100</b> идей</li>
-        <li><b>10</b> направлений</li>
-        <li><b>100</b> промптов</li>
-      </ul>
+      <div class="intro__art" aria-hidden="true">
+        <span class="hundred">100</span>
+        <span class="orb orb--1">код и ревью</span>
+        <span class="orb orb--2">тесты</span>
+        <span class="orb orb--3">инфраструктура</span>
+        <span class="orb orb--4">поддержка</span>
+      </div>
     </div>
+    <a class="scrollcue" href="#about">
+      <span>листайте вниз</span>
+      <span class="scrollcue__line" aria-hidden="true"></span>
+    </a>
+  </section>
 
-    <aside class="note" aria-label="Зачем этот каталог">
+  <section class="about wrap" id="about">
+    <div class="about__text">
+      <p class="eyebrow">что это такое</p>
+      <h2>Каталог идей, а не обещаний</h2>
+      <p>Это не подборка стартапов на миллиард и не список «сделайте свой Uber». Сто маленьких продуктов, каждый из которых закрывает одну конкретную боль инженерной команды — от ревью и миграций до бэкапов и лицензий.</p>
+      <p>У каждой идеи есть первый шаг на эту неделю, метрика, по которой видно, что всё получилось, и готовый промпт: нейросеть сначала спросит про ваш контекст, а потом предложит план. Идеи не проверены рынком — спрос, конкурентов и цены стоит валидировать до первой строки кода.</p>
+      <p class="about__fine">Сложность S — пара вечеров, M — недели, L — месяцы работы небольшой команды.</p>
+    </div>
+    <aside class="note" aria-label="Заметка">
       <p class="note__quote">Идея ничего не стоит, пока её не собрали. Здесь — сто поводов начать в ближайший свободный вечер.</p>
       <p class="note__sign">из заметок на полях</p>
       <div class="note__row">
@@ -63,12 +78,20 @@
     </aside>
   </section>
 
+  <section class="directions wrap" id="directions">
+    <div class="section-head">
+      <h2>Направления</h2>
+      <p>Десять областей, в которых чаще всего болит. Нажмите на любую, чтобы отфильтровать идеи.</p>
+    </div>
+    <div class="dirs" id="dirs"></div>
+  </section>
+
   <section class="how wrap" id="how">
-    <h2 class="how__title">Как этим пользоваться</h2>
+    <h2 class="how__title">Как пользоваться</h2>
     <ol class="how__list">
-      <li><span>01</span><b>Найдите свою боль.</b> Отфильтруйте по направлению или просто листайте — многие идеи начинаются с фразы «да это же очевидно».</li>
-      <li><span>02</span><b>Откройте карточку.</b> Внутри — первый шаг на эту неделю, метрика успеха и стек, который не придётся изобретать.</li>
-      <li><span>03</span><b>Заберите промпт.</b> На вкладке «Промпт» лежит готовое задание для нейросети: она сначала спросит про контекст, потом предложит план.</li>
+      <li><span>01</span><b>Найдите свою боль.</b> Отфильтруйте по направлению или листайте подряд — половина идей начинается с фразы «да это же очевидно».</li>
+      <li><span>02</span><b>Откройте карточку.</b> Внутри — первый шаг, метрика успеха и стек, который не придётся изобретать.</li>
+      <li><span>03</span><b>Заберите промпт.</b> На вкладке «Промпт» лежит задание для нейросети: она спросит про контекст и предложит план.</li>
     </ol>
   </section>
 
@@ -112,7 +135,7 @@
 
   <section class="catalog wrap" id="ideas">
     <div class="catalog__head">
-      <h2>Все идеи</h2>
+      <h2 id="catalog-title">Все идеи</h2>
       <p>Фильтруйте по направлению и сложности — или доверьтесь случаю. У каждой карточки есть промпт, с которым можно идти к нейросети.</p>
     </div>
     <div class="grid" id="grid"></div>
@@ -162,3 +185,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+

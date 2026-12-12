@@ -1,17 +1,16 @@
-<!DOCTYPE html>
+<!DOCTYPE html>﻿
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 идей продуктов для IT — каталог с промптами</title>
-<meta name="description" content="Сто идей программ для работы в IT: что болит, с чего начать, как измерить результат и готовый промпт для нейросети под каждую задачу.">
+<title>100 идей для IT — от ревью до бэкапов</title>
+<meta name="description" content="Сто небольших продуктов для тех, кто делает IT: код, тесты, инфраструктура, данные, поддержка, ИИ, безопасность. У каждой идеи — первый шаг, метрика успеха и готовый промпт для нейросети.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2ec">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0c13">
 <style>:root {
   color-scheme: light dark;
 
   --bg: #f5f2ec;
-  --bg-2: #ece8df;
   --ink: #111418;
   --text-2: #3f4652;
   --text-3: #232a34;
@@ -42,6 +41,8 @@
   --panel: rgba(245, 242, 236, .72);
   --scrim: rgba(12, 14, 19, .42);
   --shadow: 0 1px 2px rgba(17, 20, 24, .05), 0 24px 50px -28px rgba(17, 20, 24, .45);
+  --noise-opacity: .035;
+  --noise-blend: multiply;
 
   --radius: 20px;
   --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
@@ -51,7 +52,6 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0a0c13;
-    --bg-2: #10131c;
     --ink: #eef1f8;
     --text-2: #c3cad7;
     --text-3: #d9dfea;
@@ -80,6 +80,8 @@
     --panel: rgba(10, 12, 19, .7);
     --scrim: rgba(3, 5, 9, .64);
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 26px 54px -28px rgba(0, 0, 0, .9);
+    --noise-opacity: .05;
+    --noise-blend: screen;
   }
 }
 
@@ -119,6 +121,18 @@ body::before {
   animation: drift 34s ease-in-out infinite alternate;
 }
 
+/* зерно поверх фона */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: var(--noise-opacity);
+  mix-blend-mode: var(--noise-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 @media (prefers-color-scheme: dark) {
   body::before {
     background:
@@ -141,6 +155,18 @@ body::before {
   pointer-events: none;
 }
 
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 70;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), var(--violet), var(--coral));
+}
+
 button { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 
@@ -153,76 +179,6 @@ a { color: inherit; text-decoration: none; }
 .wrap {
   width: min(1200px, 100% - 48px);
   margin-inline: auto;
-}
-
-/* ---------- интро ---------- */
-
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(60% 50% at 50% 40%, rgba(31, 79, 255, .12), transparent 70%),
-    var(--bg);
-  pointer-events: none;
-  transition: opacity .4s ease, transform .4s ease;
-}
-
-.intro.is-done {
-  opacity: 0;
-  transform: scale(1.02);
-}
-
-.intro__inner {
-  text-align: center;
-  padding: 24px;
-}
-
-.intro__num {
-  display: block;
-  font-size: clamp(96px, 20vw, 180px);
-  line-height: .85;
-  font-weight: 800;
-  letter-spacing: -.07em;
-  background: linear-gradient(120deg, var(--accent), var(--violet) 60%, var(--coral));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.intro__text {
-  margin: 8px 0 22px;
-  font-size: clamp(16px, 2.4vw, 22px);
-  color: var(--text-2);
-  letter-spacing: -.01em;
-}
-
-.intro__line {
-  display: block;
-  width: 160px;
-  height: 2px;
-  margin: 0 auto 20px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  animation: introline 1.5s ease forwards;
-}
-
-@keyframes introline {
-  from { transform: scaleX(.2); opacity: .2; }
-  to { transform: scaleX(1); opacity: 1; }
-}
-
-.intro__skip {
-  pointer-events: auto;
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--muted);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 12px;
-  cursor: pointer;
 }
 
 /* ---------- шапка ---------- */
@@ -264,24 +220,29 @@ a { color: inherit; text-decoration: none; }
 
 .topnav {
   display: flex;
-  gap: 22px;
+  gap: 24px;
   font-size: 14px;
   color: var(--muted);
 }
 
-.topnav a {
-  transition: color .2s ease;
-}
-
+.topnav a { transition: color .2s ease; }
 .topnav a:hover { color: var(--ink); }
 
-/* ---------- hero ---------- */
+/* ---------- интро: первый экран ---------- */
 
-.hero {
-  padding: 70px 0 46px;
+.intro {
+  position: relative;
+  min-height: calc(100svh - 60px);
+  display: flex;
+  align-items: center;
+  padding: 48px 0 96px;
+  overflow: clip;
+}
+
+.intro__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(280px, .72fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  gap: 40px;
   align-items: center;
 }
 
@@ -294,18 +255,18 @@ a { color: inherit; text-decoration: none; }
   margin: 0 0 20px;
 }
 
-.hero h1 {
-  font-size: clamp(40px, 5.4vw, 72px);
-  line-height: .98;
-  letter-spacing: -.05em;
-  margin: 0 0 24px;
-  font-weight: 790;
-  max-width: 13ch;
+.intro__title {
+  font-size: clamp(42px, 5.4vw, 74px);
+  line-height: .96;
+  letter-spacing: -.052em;
+  margin: 0 0 26px;
+  font-weight: 800;
+  max-width: 14ch;
 }
 
-.hero h1 em {
+.intro__title em {
   font-style: normal;
-  background: linear-gradient(94deg, var(--accent) 10%, var(--violet) 65%, var(--coral));
+  background: linear-gradient(94deg, var(--accent) 8%, var(--violet) 62%, var(--coral));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -321,7 +282,7 @@ a { color: inherit; text-decoration: none; }
 .hero__actions {
   display: flex;
   gap: 10px;
-  margin: 30px 0 0;
+  margin: 32px 0 0;
   flex-wrap: wrap;
 }
 
@@ -342,7 +303,151 @@ a { color: inherit; text-decoration: none; }
   margin-right: 4px;
 }
 
-/* записка вместо спецификации */
+/* большая цифра и парящие ярлыки */
+
+.intro__art {
+  position: relative;
+  height: min(46vh, 420px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hundred {
+  font-size: clamp(150px, 22vw, 292px);
+  line-height: .78;
+  font-weight: 800;
+  letter-spacing: -.09em;
+  background: linear-gradient(135deg, var(--accent), var(--violet) 55%, var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 24px 50px rgba(31, 79, 255, .22));
+  user-select: none;
+}
+
+.orb {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  animation: float 9s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.orb--1 { top: 0; left: 3%; animation-delay: -1s; }
+.orb--2 { top: 1%; right: 2%; animation-delay: -3s; }
+.orb--3 { bottom: 0; left: 6%; animation-delay: -5s; }
+.orb--4 { bottom: 1%; right: 8%; animation-delay: -2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.scrollcue {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s ease;
+}
+
+.scrollcue:hover { color: var(--ink); }
+
+.scrollcue__line {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollcue__line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 1px;
+  height: 50%;
+  background: var(--accent);
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(300%); opacity: 0; }
+}
+
+/* плавное растворение интро при прокрутке — только там, где поддерживается */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro__copy,
+    .intro__art {
+      animation: intro-fade linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+}
+
+@keyframes intro-fade {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-40px) scale(.97); }
+}
+
+/* ---------- о каталоге ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+  gap: 64px;
+  align-items: start;
+  padding: 30px 0 20px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+
+.about h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  margin: 0 0 18px;
+  font-weight: 770;
+}
+
+.about p {
+  margin: 0 0 14px;
+  color: var(--text-2);
+  font-size: 15.5px;
+  max-width: 62ch;
+}
+
+.about__fine {
+  color: var(--muted) !important;
+  font-size: 13.5px !important;
+  border-left: 2px solid var(--line-strong);
+  padding-left: 12px;
+}
 
 .note {
   position: relative;
@@ -403,21 +508,142 @@ a { color: inherit; text-decoration: none; }
   padding: 3px 9px;
 }
 
+/* ---------- направления ---------- */
+
+.directions {
+  padding: 64px 0 20px;
+  scroll-margin-top: 80px;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.section-head h2 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  letter-spacing: -.04em;
+  margin: 0;
+  line-height: 1.05;
+  font-weight: 770;
+}
+
+.section-head p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.dirs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 12px;
+}
+
+.dir {
+  position: relative;
+  text-align: left;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  cursor: pointer;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  transition: transform .22s cubic-bezier(.2, .7, .3, 1), border-color .22s ease, box-shadow .22s ease;
+  overflow: hidden;
+}
+
+.dir::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--c, var(--accent));
+  opacity: .5;
+  transition: opacity .22s ease;
+}
+
+.dir:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--c, var(--accent)) 30%, var(--card-border));
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.dir:hover::before { opacity: 1; }
+
+.dir[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, var(--card-border));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent), var(--glass-shadow-hover);
+}
+
+.dir__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dir__name {
+  font-size: 15.5px;
+  font-weight: 680;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.dir__count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dir__blurb {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  padding-right: 18px;
+}
+
+.dir__arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: 15px;
+  color: var(--c, var(--accent));
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.dir:hover .dir__arrow,
+.dir[aria-pressed="true"] .dir__arrow {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- как пользоваться ---------- */
 
 .how {
-  padding: 10px 0 56px;
-  border-top: 1px solid var(--line);
-  margin-top: 12px;
+  padding: 48px 0 60px;
 }
 
 .how__title {
-  font-size: 13px;
+  font-size: 11px;
   font-family: var(--mono);
-  letter-spacing: .12em;
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 26px 0 20px;
+  margin: 0 0 20px;
   font-weight: 600;
 }
 
@@ -428,7 +654,6 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 26px;
-  counter-reset: none;
 }
 
 .how__list li {
@@ -712,11 +937,7 @@ a { color: inherit; text-decoration: none; }
   flex: none;
 }
 
-.count {
-  font-size: 12.5px;
-  color: var(--muted);
-  white-space: nowrap;
-}
+.count { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 
 select.sort {
   height: 32px;
@@ -1280,13 +1501,29 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 /* ---------- адаптив ---------- */
 
 @media (max-width: 1000px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 48px 0 34px;
+  .intro {
+    min-height: auto;
+    padding: 40px 0 80px;
   }
-  .hero h1 { max-width: 16ch; }
+  .intro__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .intro__art {
+    height: 240px;
+    order: -1;
+  }
+  .hundred { font-size: clamp(150px, 42vw, 240px); }
+  .intro__title { max-width: 16ch; }
+  .scrollcue { display: none; }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 40px;
+  }
   .note { transform: none; max-width: 520px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .section-head p { text-align: left; }
   .how__list { grid-template-columns: 1fr; gap: 18px; }
   .grid { grid-template-columns: 1fr; }
   .catalog__head { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -1296,8 +1533,12 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 28px); }
   .topnav { display: none; }
-  .hero { padding: 34px 0 26px; }
-  .hero h1 { font-size: clamp(33px, 10vw, 46px); }
+  .intro { padding: 24px 0 46px; }
+  .intro__art { height: 190px; }
+  .orb { font-size: 9px; padding: 5px 9px; }
+  .orb--1 { left: 0; }
+  .orb--2 { right: 0; }
+  .intro__title { font-size: clamp(34px, 10.5vw, 48px); }
   .hero__lead { font-size: 15.5px; }
   .stats { gap: 16px; }
   .search { flex-basis: 100%; }
@@ -1320,30 +1561,24 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
   body::before, .particles { display: none; }
-  .intro { display: none; }
+  .orb { animation: none; }
 }
 
 @media print {
-  .topbar, .controls, .drawer, .scrim, .footer, .intro, .particles, .how { display: none !important; }
+  .topbar, .controls, .drawer, .scrim, .footer, .particles, .how, .progress { display: none !important; }
   body { background: #fff; }
-  body::before { display: none; }
+  body::before, body::after { display: none; }
   .grid { grid-template-columns: 1fr; }
   .card { break-inside: avoid; box-shadow: none; }
 }
+
+
 </style>
 </head>
 <body>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__inner">
-    <span class="intro__num">100</span>
-    <p class="intro__text">идей, которые чинят<br>будни в IT</p>
-    <span class="intro__line" aria-hidden="true"></span>
-    <button class="intro__skip" type="button" id="intro-skip">пропустить</button>
-  </div>
-</div>
-
 <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap topbar__inner">
@@ -1352,30 +1587,53 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
       Идейник
     </a>
     <nav class="topnav" aria-label="Разделы">
+      <a href="#about">О каталоге</a>
+      <a href="#directions">Направления</a>
       <a href="#ideas">Идеи</a>
-      <a href="#how">Как пользоваться</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero wrap">
-    <div class="hero__main">
-      <p class="eyebrow">каталог маленьких продуктов</p>
-      <h1>Сто идей, которые <em>чинят</em> будни в IT</h1>
-      <p class="hero__lead">Не список стартапов на миллиард. Сто небольших инструментов против реальных раздражителей: ревью на три дня, тесты, падающие через раз, документация, которую никто не читает, и счёт за кластер, который никто не понимает.</p>
-      <div class="hero__actions">
-        <a class="ctl-btn ctl-btn--accent ctl-btn--lg" href="#ideas">Смотреть идеи</a>
-        <button class="ctl-btn ctl-btn--lg" type="button" id="hero-random">Мне повезёт</button>
+  <section class="intro" id="intro">
+    <div class="intro__inner wrap">
+      <div class="intro__copy">
+        <p class="eyebrow">сто поводов что-то собрать</p>
+        <h1 class="intro__title">Идеи, которые <em>чинят</em> будни в&#160;IT</h1>
+        <p class="hero__lead">Сто небольших инструментов против настоящих раздражителей: ревью на три дня, тесты, падающие через раз, документация, которую никто не читает, и счёт за кластер, который никто не понимает.</p>
+        <div class="hero__actions">
+          <a class="ctl-btn ctl-btn--accent ctl-btn--lg" href="#ideas">Смотреть идеи</a>
+          <button class="ctl-btn ctl-btn--lg" type="button" id="hero-random">Мне повезёт</button>
+        </div>
+        <ul class="stats">
+          <li><b>100</b> идей</li>
+          <li><b>10</b> направлений</li>
+          <li><b>100</b> промптов</li>
+        </ul>
       </div>
-      <ul class="stats">
-        <li><b>100</b> идей</li>
-        <li><b>10</b> направлений</li>
-        <li><b>100</b> промптов</li>
-      </ul>
+      <div class="intro__art" aria-hidden="true">
+        <span class="hundred">100</span>
+        <span class="orb orb--1">код и ревью</span>
+        <span class="orb orb--2">тесты</span>
+        <span class="orb orb--3">инфраструктура</span>
+        <span class="orb orb--4">поддержка</span>
+      </div>
     </div>
+    <a class="scrollcue" href="#about">
+      <span>листайте вниз</span>
+      <span class="scrollcue__line" aria-hidden="true"></span>
+    </a>
+  </section>
 
-    <aside class="note" aria-label="Зачем этот каталог">
+  <section class="about wrap" id="about">
+    <div class="about__text">
+      <p class="eyebrow">что это такое</p>
+      <h2>Каталог идей, а не обещаний</h2>
+      <p>Это не подборка стартапов на миллиард и не список «сделайте свой Uber». Сто маленьких продуктов, каждый из которых закрывает одну конкретную боль инженерной команды — от ревью и миграций до бэкапов и лицензий.</p>
+      <p>У каждой идеи есть первый шаг на эту неделю, метрика, по которой видно, что всё получилось, и готовый промпт: нейросеть сначала спросит про ваш контекст, а потом предложит план. Идеи не проверены рынком — спрос, конкурентов и цены стоит валидировать до первой строки кода.</p>
+      <p class="about__fine">Сложность S — пара вечеров, M — недели, L — месяцы работы небольшой команды.</p>
+    </div>
+    <aside class="note" aria-label="Заметка">
       <p class="note__quote">Идея ничего не стоит, пока её не собрали. Здесь — сто поводов начать в ближайший свободный вечер.</p>
       <p class="note__sign">из заметок на полях</p>
       <div class="note__row">
@@ -1386,12 +1644,20 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
     </aside>
   </section>
 
+  <section class="directions wrap" id="directions">
+    <div class="section-head">
+      <h2>Направления</h2>
+      <p>Десять областей, в которых чаще всего болит. Нажмите на любую, чтобы отфильтровать идеи.</p>
+    </div>
+    <div class="dirs" id="dirs"></div>
+  </section>
+
   <section class="how wrap" id="how">
-    <h2 class="how__title">Как этим пользоваться</h2>
+    <h2 class="how__title">Как пользоваться</h2>
     <ol class="how__list">
-      <li><span>01</span><b>Найдите свою боль.</b> Отфильтруйте по направлению или просто листайте — многие идеи начинаются с фразы «да это же очевидно».</li>
-      <li><span>02</span><b>Откройте карточку.</b> Внутри — первый шаг на эту неделю, метрика успеха и стек, который не придётся изобретать.</li>
-      <li><span>03</span><b>Заберите промпт.</b> На вкладке «Промпт» лежит готовое задание для нейросети: она сначала спросит про контекст, потом предложит план.</li>
+      <li><span>01</span><b>Найдите свою боль.</b> Отфильтруйте по направлению или листайте подряд — половина идей начинается с фразы «да это же очевидно».</li>
+      <li><span>02</span><b>Откройте карточку.</b> Внутри — первый шаг, метрика успеха и стек, который не придётся изобретать.</li>
+      <li><span>03</span><b>Заберите промпт.</b> На вкладке «Промпт» лежит задание для нейросети: она спросит про контекст и предложит план.</li>
     </ol>
   </section>
 
@@ -1435,7 +1701,7 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 
   <section class="catalog wrap" id="ideas">
     <div class="catalog__head">
-      <h2>Все идеи</h2>
+      <h2 id="catalog-title">Все идеи</h2>
       <p>Фильтруйте по направлению и сложности — или доверьтесь случаю. У каждой карточки есть промпт, с которым можно идти к нейросети.</p>
     </div>
     <div class="grid" id="grid"></div>
@@ -1479,16 +1745,16 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 </noscript>
 
 <script>window.CATEGORIES = [
-  { id: "dev", name: "Разработка и код", short: "код", color: "#1f4fff" },
-  { id: "qa", name: "Тестирование и качество", short: "QA", color: "#0f9d8a" },
-  { id: "ops", name: "DevOps и инфраструктура", short: "ops", color: "#8a5cf6" },
-  { id: "data", name: "Данные и аналитика", short: "data", color: "#d97706" },
-  { id: "support", name: "Поддержка и клиенты", short: "саппорт", color: "#e0507a" },
-  { id: "ai", name: "ИИ и автоматизация", short: "AI", color: "#2f7d32" },
-  { id: "sec", name: "Безопасность и комплаенс", short: "security", color: "#b42318" },
-  { id: "pm", name: "Проекты и продукт", short: "PM", color: "#0e7490" },
-  { id: "docs", name: "Знания и обучение", short: "docs", color: "#6d5bb8" },
-  { id: "internal", name: "Внутренние сервисы IT", short: "IT-сервис", color: "#7c6a55" }
+  { id: "dev", name: "Код и ревью", short: "код", color: "#1f4fff", blurb: "Ревью, миграции, контракты API — всё, что делает код предсказуемым." },
+  { id: "qa", name: "Тесты и качество", short: "QA", color: "#0f9d8a", blurb: "Флаки, покрытие, визуальные регрессии и данные для тестов." },
+  { id: "ops", name: "Инфраструктура", short: "ops", color: "#8a5cf6", blurb: "Кластеры, пайплайны, инциденты и бэкапы без ночных сюрпризов." },
+  { id: "data", name: "Данные и метрики", short: "data", color: "#d97706", blurb: "Метрики, витрины, стоимость хранилища и вопросы к цифрам." },
+  { id: "support", name: "Поддержка", short: "саппорт", color: "#e0507a", blurb: "Тикеты, SLA, макросы и обратная связь, которую слышно." },
+  { id: "ai", name: "ИИ и автоматизация", short: "AI", color: "#2f7d32", blurb: "Промпты как код, стоимость моделей и качество ответов." },
+  { id: "sec", name: "Безопасность", short: "security", color: "#b42318", blurb: "Уязвимости, секреты, доступы и отчёты для аудита." },
+  { id: "pm", name: "Продукт и проекты", short: "PM", color: "#0e7490", blurb: "Требования, оценки, зависимости и решения, которые не теряются." },
+  { id: "docs", name: "Знания и документация", short: "docs", color: "#6d5bb8", blurb: "Документация, онбординг и знания, которые не устаревают." },
+  { id: "internal", name: "Внутренние сервисы", short: "IT-сервис", color: "#7c6a55", blurb: "Техника, лицензии, подрядчики и бюджет IT." }
 ];
 
 window.IDEAS = [
@@ -2305,34 +2571,28 @@ window.IDEAS = [
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- интро ---------- */
-  var intro = document.getElementById("intro");
-  var seen = false;
-  try { seen = sessionStorage.getItem("ideas.intro") === "1"; } catch (e) { seen = false; }
+  /* ---------- прогресс прокрутки ---------- */
+  var bar = document.getElementById("progress");
+  var ticking = false;
 
-  function closeIntro() {
-    if (!intro || intro.classList.contains("is-done")) return;
-    intro.classList.add("is-done");
-    window.setTimeout(function () {
-      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
-    }, 420);
-    try { sessionStorage.setItem("ideas.intro", "1"); } catch (e) { /* без хранилища интро просто повторится */ }
+  function paintProgress() {
+    ticking = false;
+    if (!bar) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
   }
 
-  if (intro) {
-    if (seen || reduce) {
-      intro.parentNode.removeChild(intro);
-      intro = null;
-    } else {
-      window.setTimeout(closeIntro, 1500);
-      document.addEventListener("click", closeIntro, true);
-      document.addEventListener("keydown", closeIntro, true);
-      window.addEventListener("wheel", closeIntro, { passive: true, once: true });
-      window.addEventListener("touchstart", closeIntro, { passive: true, once: true });
-      var skip = document.getElementById("intro-skip");
-      if (skip) skip.addEventListener("click", closeIntro);
-    }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(paintProgress);
   }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paintProgress();
 
   /* ---------- частицы ---------- */
   var canvas = document.getElementById("particles");
@@ -2452,14 +2712,9 @@ window.IDEAS = [
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop(); else start();
   });
-
-  if (dark.addEventListener) {
-    dark.addEventListener("change", function () { if (reduce) { stop(); frame(); stop(); } });
-  }
 })();
-
 </script>
-<script>(function () {
+<script>﻿(function () {
   "use strict";
 
   var ideas = window.IDEAS || [];
@@ -2482,6 +2737,7 @@ window.IDEAS = [
   var countEl = $("result-count");
   var searchEl = $("search");
   var chipsEl = $("chips");
+  var dirsEl = $("dirs");
   var sortEl = $("sort");
   var favBtn = $("fav");
   var drawer = $("drawer");
@@ -2614,6 +2870,28 @@ window.IDEAS = [
     chipsEl.innerHTML = html;
   }
 
+  function renderDirs() {
+    if (!dirsEl) return;
+    dirsEl.innerHTML = categories.map(function (c) {
+      var n = ideas.filter(function (i) { return i.cat === c.id; }).length;
+      return '<button type="button" class="dir" data-dir="' + c.id + '" style="--c:' + c.color + '" aria-pressed="false">' +
+        '<span class="dir__top"><span class="dir__name">' + esc(c.name) + '</span>' +
+        '<span class="dir__count">' + n + '</span></span>' +
+        '<span class="dir__blurb">' + esc(c.blurb || "") + '</span>' +
+        '<span class="dir__arrow" aria-hidden="true">→</span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function applyCategory(id, scrollToCatalog) {
+    state.cat = id;
+    render();
+    if (scrollToCatalog !== false) {
+      var target = document.getElementById("ideas");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   function render() {
     var list = visible();
     grid.innerHTML = list.map(cardHTML).join("");
@@ -2625,6 +2903,16 @@ window.IDEAS = [
       var on = (chip.getAttribute("data-cat") || "") === state.cat;
       chip.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    if (dirsEl) {
+      Array.prototype.forEach.call(dirsEl.children, function (tile) {
+        var on = (tile.getAttribute("data-dir") || "") === state.cat;
+        tile.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    var titleEl = $("catalog-title");
+    if (titleEl) {
+      titleEl.textContent = state.cat && catById[state.cat] ? catById[state.cat].name : "Все идеи";
+    }
     if (currentId && !list.some(function (i) { return i.id === currentId; })) {
       closeDrawer();
     }
@@ -2811,9 +3099,17 @@ window.IDEAS = [
     var chip = e.target.closest(".chip");
     if (!chip) return;
     var val = chip.getAttribute("data-cat") || "";
-    state.cat = state.cat === val ? "" : val;
-    render();
+    applyCategory(state.cat === val ? "" : val, false);
   });
+
+  if (dirsEl) {
+    dirsEl.addEventListener("click", function (e) {
+      var tile = e.target.closest(".dir");
+      if (!tile) return;
+      var id = tile.getAttribute("data-dir") || "";
+      applyCategory(state.cat === id ? "" : id, true);
+    });
+  }
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-cx]"), function (btn) {
     btn.addEventListener("click", function () {
@@ -2927,8 +3223,11 @@ window.IDEAS = [
   });
 
   renderChips();
+  renderDirs();
   render();
 })();
+
 </script>
 </body>
 </html>
+
