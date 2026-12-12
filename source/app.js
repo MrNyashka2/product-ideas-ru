@@ -3,10 +3,14 @@
 
   var ideas = window.IDEAS || [];
   var categories = window.CATEGORIES || [];
+  var extras = Object.assign({}, window.EXTRAS_A || {}, window.EXTRAS_B || {});
   var catById = {};
   categories.forEach(function (c) { catById[c.id] = c; });
 
-  var state = { q: "", cat: "", cx: "all", sort: "id", favOnly: false, favs: loadFavs() };
+  var state = {
+    q: "", cat: "", cx: "all", sort: "id", favOnly: false,
+    favs: loadFavs(), tab: "idea"
+  };
   var currentId = null;
   var lastFocus = null;
   var closeTimer = null;
@@ -23,6 +27,8 @@
   var drawerBody = $("drawer-body");
   var drawerId = $("drawer-id");
   var scrim = $("scrim");
+  var tabIdea = $("tab-idea");
+  var tabPrompt = $("tab-prompt");
 
   var CX_LABEL = { S: "простая", M: "средняя", L: "сложная" };
   var CX_ORDER = { S: 0, M: 1, L: 2 };
@@ -51,6 +57,33 @@
 
   function pad(n) { return String(n).padStart(3, "0"); }
 
+  function promptFor(idea) {
+    var x = extras[idea.id] || {
+      f: "Опиши план проверки спроса и MVP на 4 недели.",
+      q: ["Какой у вас контекст и ограничения?", "Что уже есть из инструментов?"]
+    };
+    return [
+      "Ты — продакт-инженер и техлид с опытом запуска B2B-инструментов для IT-команд. Помоги превратить идею в рабочий MVP, а не в общие советы.",
+      "",
+      "ПРОДУКТ",
+      "«" + idea.title + "» — " + idea.tagline + ".",
+      "Проблема: " + idea.desc,
+      "Пользователи: " + idea.who + ".",
+      "Функции MVP: " + idea.features.join("; ") + ".",
+      "Ограничения: MVP за " + idea.mvp + ", стек: " + idea.stack + ".",
+      "Монетизация (гипотеза): " + idea.money + ".",
+      "",
+      "ЗАДАЧА",
+      x.f,
+      "",
+      "КАК ОТВЕТИТЬ",
+      "1. Сначала задай мне 3 уточняющих вопроса, чтобы решение подошло под мой контекст. Важные для этой задачи: " + x.q[0] + " " + x.q[1],
+      "2. Затем сразу предложи решение на разумных допущениях — перечисли их явно и не жди моих ответов.",
+      "3. Структура ответа: цель MVP, пользовательские сценарии, объём работ по неделям, схема данных, API или экраны, риски и что в MVP не входит.",
+      "4. Без общих слов и маркетинга: числа, таблицы, примеры запросов и экранов там, где это уместно."
+    ].join("\n");
+  }
+
   function matches(idea) {
     if (state.cat && idea.cat !== state.cat) return false;
     if (state.cx !== "all" && idea.c !== state.cx) return false;
@@ -58,9 +91,11 @@
     var q = state.q.trim().toLowerCase();
     if (!q) return true;
     var cat = catById[idea.cat];
+    var x = extras[idea.id];
     var hay = [
       idea.title, idea.tagline, idea.desc, idea.stack, idea.who,
-      cat ? cat.name : ""
+      cat ? cat.name : "",
+      x ? x.f : "", x ? x.s : ""
     ].concat(idea.features).join(" ").toLowerCase();
     return q.split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
   }
@@ -91,6 +126,7 @@
           '<span class="badge badge--' + idea.c + '">' + idea.c + '</span>' +
           '<span>MVP ' + esc(idea.mvp) + '</span>' +
           (state.favs.has(idea.id) ? '<span class="card__star" title="В избранном">★</span>' : "") +
+          '<span class="card__prompt">промпт</span>' +
         '</div>' +
       '</article>'
     );
@@ -132,8 +168,20 @@
     return ideas.filter(function (i) { return i.id === id; })[0] || null;
   }
 
+  function setTab(tab) {
+    state.tab = tab;
+    var isIdea = tab === "idea";
+    tabIdea.setAttribute("aria-selected", isIdea ? "true" : "false");
+    tabPrompt.setAttribute("aria-selected", isIdea ? "false" : "true");
+    var paneIdea = $("pane-idea");
+    var panePrompt = $("pane-prompt");
+    if (paneIdea) paneIdea.hidden = !isIdea;
+    if (panePrompt) panePrompt.hidden = isIdea;
+  }
+
   function paintDrawer(idea, list) {
     var cat = catById[idea.cat];
+    var x = extras[idea.id] || {};
     var fav = state.favs.has(idea.id);
     drawerId.textContent = "№ " + pad(idea.id) + " / 100";
     drawer.style.setProperty("--c", cat.color);
@@ -145,26 +193,43 @@
     var idx = list.findIndex(function (i) { return i.id === idea.id; });
     var prev = idx > 0 ? list[idx - 1] : list[list.length - 1];
     var next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : list[0];
+    var prompt = promptFor(idea);
 
     drawerBody.innerHTML =
-      '<div class="drawer__cat" style="--c:' + cat.color + '"><i aria-hidden="true"></i>' + esc(cat.name) + '</div>' +
-      '<h2 id="drawer-title">' + esc(idea.title) + '</h2>' +
-      '<p class="drawer__tagline">' + esc(idea.tagline) + '</p>' +
-      '<p class="drawer__desc">' + esc(idea.desc) + '</p>' +
-      '<h3>Что делает</h3>' +
-      '<ul class="features">' + idea.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul>' +
-      '<h3>Параметры</h3>' +
-      '<dl class="meta">' +
-        '<div><dt>Кому</dt><dd>' + esc(idea.who) + '</dd></div>' +
-        '<div><dt>Стек</dt><dd>' + esc(idea.stack) + '</dd></div>' +
-        '<div><dt>MVP</dt><dd>' + esc(idea.mvp) + '</dd></div>' +
-        '<div><dt>Сложность</dt><dd>' + idea.c + ' — ' + CX_LABEL[idea.c] + '</dd></div>' +
-        '<div><dt>Монетизация</dt><dd>' + esc(idea.money) + '</dd></div>' +
-      '</dl>' +
-      '<div class="drawer__actions">' +
-        '<button class="ctl-btn ctl-btn--accent" type="button" id="drawer-fav">' +
-          (fav ? "В избранном" : "В избранное") + '</button>' +
-        '<button class="ctl-btn" type="button" id="drawer-copy">Скопировать идею</button>' +
+      '<div id="pane-idea" role="tabpanel" aria-labelledby="tab-idea">' +
+        '<div class="drawer__cat" style="--c:' + cat.color + '"><i aria-hidden="true"></i>' + esc(cat.name) + '</div>' +
+        '<h2 id="drawer-title">' + esc(idea.title) + '</h2>' +
+        '<p class="drawer__tagline">' + esc(idea.tagline) + '</p>' +
+        '<p class="drawer__desc">' + esc(idea.desc) + '</p>' +
+        '<h3>Что делает</h3>' +
+        '<ul class="features">' + idea.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul>' +
+        (x.s ? '<div class="callout"><b>Первый шаг</b>' + esc(x.s) + '</div>' : "") +
+        (x.m ? '<div class="callout callout--metric"><b>Метрика успеха</b>' + esc(x.m) + '</div>' : "") +
+        '<dl class="meta">' +
+          '<div><dt>Кому</dt><dd>' + esc(idea.who) + '</dd></div>' +
+          '<div><dt>Стек</dt><dd>' + esc(idea.stack) + '</dd></div>' +
+          '<div><dt>MVP</dt><dd>' + esc(idea.mvp) + '</dd></div>' +
+          '<div><dt>Сложность</dt><dd>' + idea.c + ' — ' + CX_LABEL[idea.c] + '</dd></div>' +
+          '<div><dt>Монетизация</dt><dd>' + esc(idea.money) + '</dd></div>' +
+        '</dl>' +
+        '<div class="drawer__actions">' +
+          '<button class="ctl-btn ctl-btn--accent" type="button" id="drawer-fav">' +
+            (fav ? "В избранном" : "В избранное") + '</button>' +
+          '<button class="ctl-btn ctl-btn--violet" type="button" id="go-prompt">Промпт для нейросети</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="pane-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>' +
+        '<p class="prompt__lead">Готовый промпт под эту задачу. Скопируйте целиком в ChatGPT, Claude, GigaChat или другую модель.</p>' +
+        '<div class="prompt__top">' +
+          '<span class="prompt__count">' + prompt.length + ' символов</span>' +
+          '<button class="ctl-btn ctl-btn--violet" type="button" id="copy-prompt">Скопировать промпт</button>' +
+        '</div>' +
+        '<pre class="prompt" id="prompt-text">' + esc(prompt) + '</pre>' +
+        '<p class="prompt__hint">Модель сначала задаст <b>3 уточняющих вопроса</b> — ответьте на них или попросите продолжить на допущениях. Если ответ получился общим, добавьте в конец: «Дай примеры кода и схемы, а не описание».</p>' +
+        '<div class="drawer__actions">' +
+          '<button class="ctl-btn" type="button" id="copy-prompt-2">Скопировать ещё раз</button>' +
+          '<button class="ctl-btn" type="button" id="compiled">Скачать .md</button>' +
+        '</div>' +
       '</div>' +
       '<div class="drawer__nav">' +
         '<button type="button" id="prev" aria-label="Предыдущая идея">← ' + esc(prev.title) + '</button>' +
@@ -172,20 +237,42 @@
       '</div>';
 
     $("drawer-fav").addEventListener("click", function () { toggleFav(idea.id); });
-    $("drawer-copy").addEventListener("click", function () { copyIdea(idea); });
+    $("go-prompt").addEventListener("click", function () {
+      setTab("prompt");
+      drawerBody.scrollTop = 0;
+      $("copy-prompt").focus();
+    });
+    $("copy-prompt").addEventListener("click", function () { copyPrompt(idea, prompt, this); });
+    $("copy-prompt-2").addEventListener("click", function () { copyPrompt(idea, prompt, this); });
+    $("compiled").addEventListener("click", function () { downloadPrompt(idea, prompt); });
     $("prev").addEventListener("click", function () { openIdea(prev.id); });
     $("next").addEventListener("click", function () { openIdea(next.id); });
+
+    setTab(state.tab);
   }
 
-  function copyIdea(idea) {
-    var text = idea.title + " — " + idea.tagline + "\n\n" + idea.desc + "\n\nФункции:\n- " +
-      idea.features.join("\n- ") + "\n\nКому: " + idea.who + "\nСтек: " + idea.stack +
-      "\nMVP: " + idea.mvp + "\nСложность: " + idea.c + "\nМонетизация: " + idea.money;
-    var btn = $("drawer-copy");
-    var done = function () {
+  function copyPrompt(idea, prompt, btn) {
+    var label = btn.textContent;
+    copyText(prompt, function () {
       btn.textContent = "Скопировано";
-      window.setTimeout(function () { btn.textContent = "Скопировать идею"; }, 1600);
-    };
+      window.setTimeout(function () { btn.textContent = label; }, 1600);
+    });
+  }
+
+  function downloadPrompt(idea, prompt) {
+    var text = "# " + idea.title + "\n\n" + prompt + "\n";
+    var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "prompt-" + pad(idea.id) + ".md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function copyText(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else {
@@ -216,6 +303,7 @@
     if (!idea) return;
     if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
     currentId = id;
+    state.tab = "idea";
     if (!lastFocus) lastFocus = document.activeElement;
     paintDrawer(idea, visible());
     scrim.hidden = false;
@@ -305,6 +393,19 @@
 
   $("close").addEventListener("click", closeDrawer);
   scrim.addEventListener("click", closeDrawer);
+
+  tabIdea.addEventListener("click", function () { setTab("idea"); });
+  tabPrompt.addEventListener("click", function () {
+    setTab("prompt");
+    drawerBody.scrollTop = 0;
+  });
+
+  tabIdea.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); setTab("prompt"); tabPrompt.focus(); }
+  });
+  tabPrompt.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); setTab("idea"); tabIdea.focus(); }
+  });
 
   document.addEventListener("keydown", function (e) {
     var tag = (e.target.tagName || "").toLowerCase();

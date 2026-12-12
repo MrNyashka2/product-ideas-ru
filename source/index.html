@@ -3,31 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 идей продуктов для IT — каталог</title>
-<meta name="description" content="Каталог из 100 идей программ для работы в IT: задача, функции, стек, срок MVP и модель монетизации. Локальный сайт с поиском и фильтрами.">
+<title>100 идей продуктов для IT — каталог с промптами</title>
+<meta name="description" content="100 идей программ для работы в IT с конкретикой: первый шаг, метрика успеха, стек, срок MVP и готовый промпт для нейросети под каждую задачу.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar__inner">
-    <div class="brand">Идейник <span>каталог продуктов</span></div>
-    <div class="topbar__meta">100 идей · 10 направлений · 2026</div>
+    <div class="brand"><span class="brand__mark" aria-hidden="true"></span>Идейник <span class="brand__sub">каталог продуктов</span></div>
+    <div class="topbar__meta">100 идей · 100 промптов · 2026</div>
   </div>
 </header>
 
 <section class="hero wrap">
-  <div>
+  <div class="hero__main">
     <p class="eyebrow">Продукты для инженерной работы</p>
     <h1>100 инструментов, которые <em>чинят</em> работу в IT</h1>
-    <p class="hero__lead">Не список абстрактных стартапов, а разбор конкретных болей: долгие ревью, нестабильные тесты, дорогой кластер, устаревшая документация. У каждой идеи — что она решает, ключевые функции, стек, срок до MVP и способ зарабатывать.</p>
-    <p class="hero__note">Идеи рабочие, но не проверенные рынком: спрос, конкуренты и цены нужно валидировать до разработки. Сложность S — дни, M — недели, L — месяцы работы небольшой команды.</p>
+    <p class="hero__lead">Разбор конкретных болей: долгие ревью, нестабильные тесты, дорогой кластер, устаревшая документация. У каждой идеи — первый шаг, метрика успеха, стек, срок до MVP и готовый промпт, с которого можно начать разработку сегодня.</p>
+    <ol class="steps">
+      <li><span>01</span>Выберите идею по направлению и сложности</li>
+      <li><span>02</span>Откройте вкладку «Промпт» в карточке</li>
+      <li><span>03</span>Скопируйте в нейросеть и ответьте на её вопросы</li>
+    </ol>
+    <p class="hero__note">Идеи не проверены рынком: спрос, конкуренты и цены нужно валидировать до разработки. Сложность S — дни, M — недели, L — месяцы работы небольшой команды.</p>
   </div>
   <aside class="spec" aria-label="Сводка каталога">
-    <div class="spec__head"><b>Спецификация</b><span>каталог / v1</span></div>
+    <div class="spec__head"><b>Спецификация</b><span>каталог / v2</span></div>
     <dl>
       <div class="spec__row"><dt>Направлений</dt><dd>10</dd></div>
       <div class="spec__row"><dt>Идей</dt><dd>100</dd></div>
+      <div class="spec__row"><dt>Промптов</dt><dd>100 · с вопросами</dd></div>
       <div class="spec__row"><dt>Уровни сложности</dt><dd>S · M · L</dd></div>
       <div class="spec__row"><dt>Фильтры</dt><dd>поиск · категория · сложность</dd></div>
       <div class="spec__row"><dt>Работает</dt><dd>офлайн, без сервера</dd></div>
@@ -66,15 +72,15 @@
     </div>
     <div class="controls__bottom">
       <div class="chips" id="chips" role="group" aria-label="Категории"></div>
-      <label class="count" for="sort" style="display:flex;align-items:center;gap:8px">
-        <span id="result-count" aria-live="polite">Найдено: 100</span>
+      <div class="controls__meta">
+        <span class="count" id="result-count" aria-live="polite">Найдено: 100</span>
         <select class="sort" id="sort" aria-label="Сортировка">
           <option value="id">по порядку</option>
           <option value="simple">сначала простые</option>
           <option value="hard">сначала сложные</option>
           <option value="alpha">по названию</option>
         </select>
-      </label>
+      </div>
     </div>
   </div>
 </div>
@@ -83,14 +89,14 @@
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <h3>Ничего не нашлось</h3>
-    <p>Попробуйте другой запрос или сбросьте фильтры — в каталоге 100 идей.</p>
+    <p>Попробуйте другой запрос или сбросьте фильтры — в каталоге 100 идей и столько же промптов.</p>
     <button class="ctl-btn ctl-btn--accent" type="button" id="reset">Сбросить фильтры</button>
   </div>
 </main>
 
 <footer class="footer wrap">
-  <p>Каталог идей для внутренних и коммерческих продуктов. Оценки сложности и сроков ориентировочные, монетизация — гипотеза для проверки.</p>
-  <p style="font-family:var(--mono);font-size:12px">собрано в MultiTool · локальный файл</p>
+  <p>Каталог идей для внутренних и коммерческих продуктов. Сроки, сложность и монетизация — ориентировочные гипотезы для проверки, а не обещания.</p>
+  <p class="footer__meta">собрано в MultiTool · локальный файл</p>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -105,14 +111,20 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
     </button>
   </div>
+  <div class="tabs" role="tablist" aria-label="Содержимое карточки">
+    <button type="button" role="tab" id="tab-idea" aria-selected="true" aria-controls="pane-idea">Идея</button>
+    <button type="button" role="tab" id="tab-prompt" aria-selected="false" aria-controls="pane-prompt">Промпт<span class="tabs__badge">AI</span></button>
+  </div>
   <div class="drawer__body" id="drawer-body"></div>
 </aside>
 
 <noscript>
-  <p style="padding:20px">Для поиска и фильтров нужен JavaScript. Идеи перечислены в файле data.js.</p>
+  <p style="padding:20px">Для поиска и фильтров нужен JavaScript. Идеи и промпты перечислены в файлах data.js, extras-a.js и extras-b.js.</p>
 </noscript>
 
 <script src="data.js"></script>
+<script src="extras-a.js"></script>
+<script src="extras-b.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

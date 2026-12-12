@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 идей продуктов для IT — каталог</title>
-<meta name="description" content="Каталог из 100 идей программ для работы в IT: задача, функции, стек, срок MVP и модель монетизации. Локальный сайт с поиском и фильтрами.">
+<title>100 идей продуктов для IT — каталог с промптами</title>
+<meta name="description" content="100 идей программ для работы в IT с конкретикой: первый шаг, метрика успеха, стек, срок MVP и готовый промпт для нейросети под каждую задачу.">
 <style>:root {
   --paper: #eef1f6;
   --surface: #ffffff;
-  --ink: #0d1523;
+  --ink: #0b1424;
   --muted: #5b6a80;
   --line: #d7dfea;
   --line-strong: #b9c5d6;
   --accent: #1f4fff;
+  --accent-dark: #173ecb;
+  --violet: #6a45ff;
   --sun: #ff8a1f;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(13, 21, 35, .05), 0 12px 30px -18px rgba(13, 21, 35, .35);
+  --shadow: 0 1px 2px rgba(11, 20, 36, .05), 0 16px 36px -22px rgba(11, 20, 36, .4);
   --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
   --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 }
@@ -32,12 +34,10 @@ body {
   font-size: 16px;
   line-height: 1.55;
   background-image:
-    linear-gradient(to right, rgba(13, 21, 35, .045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 21, 35, .045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 20, 36, .04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 20, 36, .04) 1px, transparent 1px);
   background-size: 72px 72px;
 }
-
-a { color: var(--accent); }
 
 button { font: inherit; color: inherit; }
 
@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; }
 
 .topbar {
   border-bottom: 1px solid var(--line-strong);
-  background: rgba(238, 241, 246, .86);
+  background: rgba(238, 241, 246, .88);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -68,22 +68,31 @@ button { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 58px;
+  height: 56px;
 }
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   font-weight: 700;
   letter-spacing: -.02em;
   font-size: 17px;
 }
 
-.brand span {
+.brand__mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px #fff;
+  outline: 1px solid var(--accent);
+}
+
+.brand__sub {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .08em;
+  font-size: 10.5px;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 500;
@@ -100,9 +109,9 @@ button { font: inherit; color: inherit; }
 /* ---------- hero ---------- */
 
 .hero {
-  padding: 64px 0 40px;
+  padding: 60px 0 38px;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .8fr);
   gap: 56px;
   align-items: start;
 }
@@ -117,12 +126,12 @@ button { font: inherit; color: inherit; }
 }
 
 .hero h1 {
-  font-size: clamp(38px, 5.2vw, 66px);
-  line-height: .98;
-  letter-spacing: -.04em;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: .99;
+  letter-spacing: -.045em;
   margin: 0 0 22px;
-  font-weight: 760;
-  max-width: 13ch;
+  font-weight: 750;
+  max-width: 14ch;
 }
 
 .hero h1 em {
@@ -132,16 +141,43 @@ button { font: inherit; color: inherit; }
 
 .hero__lead {
   margin: 0;
-  max-width: 52ch;
+  max-width: 54ch;
   color: #31404f;
-  font-size: 17px;
+  font-size: 16.5px;
+}
+
+.steps {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 54ch;
+}
+
+.steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14.5px;
+  color: #24344a;
+}
+
+.steps span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  border: 1px solid rgba(31, 79, 255, .35);
+  border-radius: 4px;
+  padding: 1px 5px;
+  flex: none;
 }
 
 .hero__note {
-  margin: 22px 0 0;
-  font-size: 14px;
+  margin: 20px 0 0;
+  font-size: 13.5px;
   color: var(--muted);
-  max-width: 54ch;
+  max-width: 56ch;
   border-left: 2px solid var(--line-strong);
   padding-left: 14px;
 }
@@ -167,61 +203,49 @@ button { font: inherit; color: inherit; }
   color: var(--muted);
 }
 
-.spec__head b {
-  color: var(--ink);
-  font-weight: 600;
-}
+.spec__head b { color: var(--ink); font-weight: 600; }
 
-.spec dl {
-  margin: 0;
-  padding: 6px 18px 14px;
-}
+.spec dl { margin: 0; padding: 6px 18px 14px; }
 
 .spec__row {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 9px 0;
+  padding: 8px 0;
   border-bottom: 1px dashed var(--line);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .spec__row:last-child { border-bottom: 0; }
-
 .spec__row dt { color: var(--muted); }
 
 .spec__row dd {
   margin: 0;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
+  text-align: right;
 }
 
-.spec__strip {
-  display: flex;
-  height: 7px;
-}
-
-.spec__strip i {
-  flex: 1;
-}
+.spec__strip { display: flex; height: 7px; }
+.spec__strip i { flex: 1; }
 
 /* ---------- controls ---------- */
 
 .controls {
   position: sticky;
-  top: 58px;
+  top: 56px;
   z-index: 20;
-  background: rgba(238, 241, 246, .94);
+  background: rgba(238, 241, 246, .95);
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
-  padding: 14px 0;
+  padding: 12px 0 10px;
 }
 
 .controls__top {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -243,7 +267,7 @@ button { font: inherit; color: inherit; }
 
 .search input {
   width: 100%;
-  height: 44px;
+  height: 42px;
   padding: 0 44px 0 40px;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
@@ -275,7 +299,7 @@ button { font: inherit; color: inherit; }
   border-radius: 10px;
   overflow: hidden;
   background: var(--surface);
-  height: 44px;
+  height: 42px;
 }
 
 .seg button {
@@ -288,14 +312,11 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
 }
 
-.seg button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
-}
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 
 .ctl-btn {
-  height: 44px;
-  padding: 0 16px;
+  height: 42px;
+  padding: 0 15px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   border-radius: 10px;
@@ -303,7 +324,7 @@ button { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink);
   white-space: nowrap;
 }
@@ -323,13 +344,22 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
 }
 
-.ctl-btn--accent:hover { background: #1a45dd; border-color: #1a45dd; }
+.ctl-btn--accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+.ctl-btn--violet {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #fff;
+  font-weight: 600;
+}
+
+.ctl-btn--violet:hover { background: #5636e0; border-color: #5636e0; }
 
 .controls__bottom {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 10px;
   flex-wrap: wrap;
 }
 
@@ -346,8 +376,8 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line-strong);
   background: var(--surface);
   border-radius: 999px;
-  padding: 7px 13px;
-  font-size: 13px;
+  padding: 6px 12px;
+  font-size: 12.5px;
   white-space: nowrap;
   cursor: pointer;
   display: inline-flex;
@@ -366,45 +396,45 @@ button { font: inherit; color: inherit; }
 
 .chip span {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--muted);
 }
 
-.chip[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip[aria-pressed="true"] span { color: #b9c8dd; }
 
-@media (min-width: 1100px) {
-  .chips { flex-wrap: wrap; overflow: visible; }
+.controls__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
 }
 
 .count {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11.5px;
   letter-spacing: .04em;
   color: var(--muted);
   white-space: nowrap;
 }
 
 select.sort {
-  height: 34px;
+  height: 32px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: var(--surface);
-  font-size: 13px;
+  font-size: 12.5px;
   padding: 0 8px;
   color: #33445a;
 }
 
+@media (min-width: 1100px) {
+  .chips { flex-wrap: wrap; overflow: visible; }
+}
+
 /* ---------- grid ---------- */
 
-.catalog {
-  padding: 30px 0 80px;
-}
+.catalog { padding: 28px 0 80px; }
 
 .grid {
   display: grid;
@@ -420,26 +450,40 @@ select.sort {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px 22px 18px;
+  padding: 20px 22px 16px;
   cursor: pointer;
-  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
-  box-shadow: 0 1px 0 rgba(13, 21, 35, .03);
+  transition: border-color .16s ease, box-shadow .16s ease;
+  box-shadow: 0 1px 0 rgba(11, 20, 36, .03);
+  overflow: hidden;
 }
 
-.card:hover {
-  transform: translateY(-2px);
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--c, var(--accent));
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+.card:hover,
+.card:focus-visible {
   border-color: var(--line-strong);
   box-shadow: var(--shadow);
 }
 
-.card:focus-visible { outline-offset: 2px; }
+.card:hover::before,
+.card:focus-visible::before { opacity: 1; }
 
 .card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .card__cat {
@@ -468,9 +512,9 @@ select.sort {
 }
 
 .card h2 {
-  font-size: 19px;
-  line-height: 1.25;
-  letter-spacing: -.02em;
+  font-size: 19.5px;
+  line-height: 1.24;
+  letter-spacing: -.025em;
   margin: 0 0 5px;
   font-weight: 700;
 }
@@ -486,8 +530,8 @@ select.sort {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 15px;
-  padding-top: 12px;
+  margin-top: 14px;
+  padding-top: 11px;
   border-top: 1px dashed var(--line);
   font-family: var(--mono);
   font-size: 11px;
@@ -510,10 +554,24 @@ select.sort {
 
 .card__foot .dot { color: #c3ccda; }
 
-.card__star {
+.card__prompt {
   margin-left: auto;
-  color: var(--sun);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--violet);
+  font-weight: 600;
 }
+
+.card__prompt::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card__star { color: var(--sun); }
 
 /* ---------- empty ---------- */
 
@@ -525,22 +583,15 @@ select.sort {
   text-align: center;
 }
 
-.empty h3 {
-  margin: 0 0 8px;
-  font-size: 20px;
-}
-
-.empty p {
-  margin: 0 0 18px;
-  color: var(--muted);
-}
+.empty h3 { margin: 0 0 8px; font-size: 20px; }
+.empty p { margin: 0 0 18px; color: var(--muted); }
 
 /* ---------- drawer ---------- */
 
 .scrim {
   position: fixed;
   inset: 0;
-  background: rgba(13, 21, 35, .38);
+  background: rgba(11, 20, 36, .42);
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s ease;
@@ -552,7 +603,7 @@ select.sort {
   top: 0;
   right: 0;
   height: 100%;
-  width: min(520px, 100%);
+  width: min(560px, 100%);
   background: var(--surface);
   border-left: 1px solid var(--line-strong);
   z-index: 50;
@@ -560,14 +611,14 @@ select.sort {
   visibility: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: -20px 0 60px -30px rgba(13, 21, 35, .5);
+  box-shadow: -20px 0 60px -30px rgba(11, 20, 36, .5);
 }
 
 body.drawer-open .scrim { opacity: 1; pointer-events: auto; }
 body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 
 .drawer__head {
-  padding: 18px 22px;
+  padding: 14px 20px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -597,9 +648,50 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 
 .icon-btn:hover { border-color: var(--ink); color: var(--ink); }
 
+.tabs {
+  display: flex;
+  gap: 18px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  padding: 11px 0 9px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tabs button:hover { color: var(--ink); }
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--violet);
+}
+
+.tabs__badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  background: rgba(106, 69, 255, .12);
+  color: var(--violet);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
 .drawer__body {
   overflow-y: auto;
-  padding: 26px 22px 32px;
+  padding: 22px 20px 30px;
+  flex: 1;
 }
 
 .drawer__cat {
@@ -611,7 +703,7 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
   letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .drawer__cat i {
@@ -622,40 +714,32 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 }
 
 .drawer h2 {
-  font-size: 28px;
+  font-size: 27px;
   line-height: 1.15;
-  letter-spacing: -.03em;
+  letter-spacing: -.035em;
   margin: 0 0 6px;
 }
 
-.drawer__tagline {
-  color: #46586e;
-  margin: 0 0 20px;
-  font-size: 15.5px;
-}
+.drawer__tagline { color: #46586e; margin: 0 0 18px; font-size: 15px; }
 
-.drawer__desc {
-  margin: 0 0 24px;
-  font-size: 15.5px;
-  color: #22303f;
-}
+.drawer__desc { margin: 0 0 20px; font-size: 15px; color: #22303f; }
 
 .drawer h3 {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 10px;
+  margin: 0 0 9px;
   font-weight: 600;
 }
 
 .features {
   list-style: none;
-  margin: 0 0 26px;
+  margin: 0 0 22px;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 7px;
 }
 
 .features li {
@@ -668,36 +752,56 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 .features li::before {
   content: "";
   flex: none;
-  width: 15px;
-  height: 15px;
-  margin-top: 4px;
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
   border-radius: 50%;
-  background: rgba(31, 79, 255, .12);
-  box-shadow: inset 0 0 0 1.5px rgba(31, 79, 255, .55);
+  background: rgba(31, 79, 255, .1);
+  box-shadow: inset 0 0 0 1.5px rgba(31, 79, 255, .5);
 }
+
+.callout {
+  border-left: 3px solid var(--accent);
+  background: #f4f7ff;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 13px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #22303f;
+}
+
+.callout b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.callout--metric { border-left-color: #0f9d8a; background: #f0faf7; }
+.callout--metric b { color: #0b7a6b; }
 
 .meta {
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
-  margin-bottom: 24px;
+  margin: 22px 0;
 }
 
 .meta div {
   display: flex;
   gap: 16px;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: 9px 13px;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .meta div:last-child { border-bottom: 0; }
-
-.meta dt {
-  color: var(--muted);
-  flex: none;
-}
+.meta dt { color: var(--muted); flex: none; }
 
 .meta dd {
   margin: 0;
@@ -706,14 +810,11 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
   overflow-wrap: anywhere;
 }
 
-.drawer__actions {
-  display: flex;
-  gap: 10px;
-}
+.drawer__actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .drawer__nav {
-  margin-top: 26px;
-  padding-top: 16px;
+  margin-top: 22px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   display: flex;
   gap: 8px;
@@ -721,59 +822,117 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 
 .drawer__nav button {
   flex: 1;
+  min-width: 0;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   border-radius: 9px;
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 12.5px;
   cursor: pointer;
   color: #33445a;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+.drawer__nav button:last-child { text-align: right; }
 .drawer__nav button:hover { border-color: var(--ink); }
+
+/* ---------- prompt ---------- */
+
+.prompt__lead {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #46586e;
+}
+
+.prompt__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.prompt__count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.prompt {
+  margin: 0 0 14px;
+  padding: 16px 16px 18px;
+  background: #0f1a2e;
+  color: #dde6f5;
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 52vh;
+  overflow-y: auto;
+  border: 1px solid #1d2b45;
+}
+
+.prompt::-webkit-scrollbar { width: 8px; }
+.prompt::-webkit-scrollbar-thumb { background: #2b3a55; border-radius: 4px; }
+
+.prompt__hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.prompt__hint b { color: #33445a; font-weight: 600; }
 
 /* ---------- footer ---------- */
 
 .footer {
   border-top: 1px solid var(--line-strong);
-  padding: 24px 0 40px;
+  padding: 22px 0 40px;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 13px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.footer p { margin: 0; max-width: 60ch; }
+.footer p { margin: 0; max-width: 62ch; }
+.footer__meta { font-family: var(--mono); font-size: 11.5px; }
 
 /* ---------- responsive ---------- */
 
 @media (max-width: 1000px) {
   .hero {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 44px 0 32px;
+    gap: 34px;
+    padding: 42px 0 30px;
   }
   .hero h1 { max-width: 18ch; }
   .grid { grid-template-columns: 1fr; }
-  .controls { top: 58px; }
-  .controls__bottom { margin-top: 10px; }
 }
 
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 28px); }
   .topbar__meta { display: none; }
-  .hero { padding: 34px 0 28px; }
-  .hero h1 { font-size: clamp(32px, 10vw, 44px); }
+  .hero { padding: 32px 0 26px; }
+  .hero h1 { font-size: clamp(31px, 9.6vw, 42px); }
   .hero__lead { font-size: 15.5px; }
+  .steps li { font-size: 13.5px; }
   .search { flex-basis: 100%; }
-  .seg { height: 40px; order: 3; }
-  .ctl-btn { height: 40px; padding: 0 12px; font-size: 13.5px; }
-  .card { padding: 16px 16px 14px; }
+  .seg { height: 38px; order: 3; }
+  .ctl-btn { height: 38px; padding: 0 11px; font-size: 13px; }
+  .controls__bottom { gap: 8px; }
+  .controls__meta { width: 100%; justify-content: space-between; }
+  .card { padding: 16px 16px 13px; }
   .card h2 { font-size: 17.5px; }
   .drawer { width: 100%; }
-  .drawer h2 { font-size: 24px; }
+  .drawer h2 { font-size: 23px; }
+  .prompt { font-size: 12px; max-height: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -792,23 +951,29 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
 
 <header class="topbar">
   <div class="wrap topbar__inner">
-    <div class="brand">Идейник <span>каталог продуктов</span></div>
-    <div class="topbar__meta">100 идей · 10 направлений · 2026</div>
+    <div class="brand"><span class="brand__mark" aria-hidden="true"></span>Идейник <span class="brand__sub">каталог продуктов</span></div>
+    <div class="topbar__meta">100 идей · 100 промптов · 2026</div>
   </div>
 </header>
 
 <section class="hero wrap">
-  <div>
+  <div class="hero__main">
     <p class="eyebrow">Продукты для инженерной работы</p>
     <h1>100 инструментов, которые <em>чинят</em> работу в IT</h1>
-    <p class="hero__lead">Не список абстрактных стартапов, а разбор конкретных болей: долгие ревью, нестабильные тесты, дорогой кластер, устаревшая документация. У каждой идеи — что она решает, ключевые функции, стек, срок до MVP и способ зарабатывать.</p>
-    <p class="hero__note">Идеи рабочие, но не проверенные рынком: спрос, конкуренты и цены нужно валидировать до разработки. Сложность S — дни, M — недели, L — месяцы работы небольшой команды.</p>
+    <p class="hero__lead">Разбор конкретных болей: долгие ревью, нестабильные тесты, дорогой кластер, устаревшая документация. У каждой идеи — первый шаг, метрика успеха, стек, срок до MVP и готовый промпт, с которого можно начать разработку сегодня.</p>
+    <ol class="steps">
+      <li><span>01</span>Выберите идею по направлению и сложности</li>
+      <li><span>02</span>Откройте вкладку «Промпт» в карточке</li>
+      <li><span>03</span>Скопируйте в нейросеть и ответьте на её вопросы</li>
+    </ol>
+    <p class="hero__note">Идеи не проверены рынком: спрос, конкуренты и цены нужно валидировать до разработки. Сложность S — дни, M — недели, L — месяцы работы небольшой команды.</p>
   </div>
   <aside class="spec" aria-label="Сводка каталога">
-    <div class="spec__head"><b>Спецификация</b><span>каталог / v1</span></div>
+    <div class="spec__head"><b>Спецификация</b><span>каталог / v2</span></div>
     <dl>
       <div class="spec__row"><dt>Направлений</dt><dd>10</dd></div>
       <div class="spec__row"><dt>Идей</dt><dd>100</dd></div>
+      <div class="spec__row"><dt>Промптов</dt><dd>100 · с вопросами</dd></div>
       <div class="spec__row"><dt>Уровни сложности</dt><dd>S · M · L</dd></div>
       <div class="spec__row"><dt>Фильтры</dt><dd>поиск · категория · сложность</dd></div>
       <div class="spec__row"><dt>Работает</dt><dd>офлайн, без сервера</dd></div>
@@ -847,15 +1012,15 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
     </div>
     <div class="controls__bottom">
       <div class="chips" id="chips" role="group" aria-label="Категории"></div>
-      <label class="count" for="sort" style="display:flex;align-items:center;gap:8px">
-        <span id="result-count" aria-live="polite">Найдено: 100</span>
+      <div class="controls__meta">
+        <span class="count" id="result-count" aria-live="polite">Найдено: 100</span>
         <select class="sort" id="sort" aria-label="Сортировка">
           <option value="id">по порядку</option>
           <option value="simple">сначала простые</option>
           <option value="hard">сначала сложные</option>
           <option value="alpha">по названию</option>
         </select>
-      </label>
+      </div>
     </div>
   </div>
 </div>
@@ -864,14 +1029,14 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <h3>Ничего не нашлось</h3>
-    <p>Попробуйте другой запрос или сбросьте фильтры — в каталоге 100 идей.</p>
+    <p>Попробуйте другой запрос или сбросьте фильтры — в каталоге 100 идей и столько же промптов.</p>
     <button class="ctl-btn ctl-btn--accent" type="button" id="reset">Сбросить фильтры</button>
   </div>
 </main>
 
 <footer class="footer wrap">
-  <p>Каталог идей для внутренних и коммерческих продуктов. Оценки сложности и сроков ориентировочные, монетизация — гипотеза для проверки.</p>
-  <p style="font-family:var(--mono);font-size:12px">собрано в MultiTool · локальный файл</p>
+  <p>Каталог идей для внутренних и коммерческих продуктов. Сроки, сложность и монетизация — ориентировочные гипотезы для проверки, а не обещания.</p>
+  <p class="footer__meta">собрано в MultiTool · локальный файл</p>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -886,11 +1051,15 @@ body.drawer-open .drawer { transform: translateX(0); visibility: visible; }
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
   </div>
+  <div class="tabs" role="tablist" aria-label="Содержимое карточки">
+    <button type="button" role="tab" id="tab-idea" aria-selected="true" aria-controls="pane-idea">Идея</button>
+    <button type="button" role="tab" id="tab-prompt" aria-selected="false" aria-controls="pane-prompt">Промпт<span class="tabs__badge">AI</span></button>
+  </div>
   <div class="drawer__body" id="drawer-body"></div>
 </aside>
 
 <noscript>
-  <p style="padding:20px">Для поиска и фильтров нужен JavaScript. Идеи перечислены в файле data.js.</p>
+  <p style="padding:20px">Для поиска и фильтров нужен JavaScript. Идеи и промпты перечислены в файлах data.js, extras-a.js и extras-b.js.</p>
 </noscript>
 
 <script>window.CATEGORIES = [
@@ -1609,15 +1778,125 @@ window.IDEAS = [
   }
 ];
 </script>
+<script>window.EXTRAS_A = {
+  "1": { f: "Спроектируй MVP: какие сигналы риска считать по git-истории и инцидентам, как построить скоринг файлов и что показать ревьюеру в первом комментарии. Дай схему данных, набор правил и план на 4 недели.", q: ["Сколько PR в неделю и сколько ревьюеров в команде?", "Есть ли доступ к истории инцидентов и где она живёт?"], s: "Разметить 50 закрытых PR как рискованные и безопасные, затем проверить, ловит ли простая эвристика 70% риска.", m: "60% PR получают комментарий бота до первого ревью." },
+  "2": { f: "Опиши MVP-проверку схемы: какие расхождения ловить (drop column, смена типа, default, индексы), как оценивать блокировки по статистике таблиц и как встроить проверку в CI до применения миграции.", q: ["Postgres или MySQL и какого размера крупнейшая таблица?", "Миграции применяются вручную или через Flyway и подобное?"], s: "Сравнить схему прода и миграций на одном сервисе и вручную найти опасные расхождения.", m: "Ни одной блокирующей миграции в прод без предупреждения за месяц." },
+  "3": { f: "Спроектируй модель сниппета с параметрами, версиями и областью видимости, CLI-подстановку в редактор и проверку синтаксиса. Опиши API, хранение и сценарии для команды из 10 человек.", q: ["Какие языки и редакторы у команды?", "Сниппеты общие или делятся по проектам?"], s: "Собрать 20 кусков кода, которые команда копирует из чата, и проверить, сколько реально переиспользуется.", m: "10 активных сниппетов, у каждого не меньше двух использований в месяц." },
+  "4": { f: "Спроектируй проверку контрактов: какие изменения считать ломающими для REST и gRPC, как связать эндпоинт с потребителями по логам и что вернуть в CI вместо общего отказа.", q: ["OpenAPI, gRPC или оба?", "Есть ли логи шлюза, чтобы найти потребителей?"], s: "Взять два последних релиза API и вручную составить список ломающих изменений.", m: "Ноль инцидентов у клиентов из-за контракта за квартал." },
+  "5": { f: "Спроектируй бенчмарк регулярок: потоковый прогон по файлу, замер времени, защита от катастрофического бэктрекинга и генерация тест-кейсов из совпадений.", q: ["На каком языке и стеке работает пользователь?", "Какой размер логов и где они лежат?"], s: "Прогнать три своих регулярки на реальном логе 100 МБ и замерить время.", m: "Поиск по 1 ГБ лога укладывается в 30 секунд без зависаний." },
+  "6": { f: "Спроектируй аудит фича-флагов: собрать флаги из кода и сервиса, сопоставить с трафиком, посчитать риск удаления. Дай схему отчёта и правила автоудаления.", q: ["Какая система флагов и сколько флагов сейчас?", "Можно ли читать события по флагам из аналитики?"], s: "Выгрузить список флагов и найти пять, включённых постоянно больше полугода.", m: "20% флагов удалены в первый месяц." },
+  "7": { f: "Спроектируй граф кода: какие узлы и рёбра строить, как связать HTTP-роут с таблицей БД и как считать владельцев по git. Опиши алгоритм обхода и формат экспорта.", q: ["Сколько сервисов и языков в репозитории?", "Карта нужна для онбординга или для аудита зависимостей?"], s: "Построить граф зависимостей одного сервиса и найти пять циклов.", m: "Новый разработчик находит нужный модуль за 10 минут." },
+  "8": { f: "Спроектируй хранилище переменных: клиентское шифрование, роли, выдача env в CLI и CI, аудит доступа. Опиши модель угроз и действия при утечке устройства.", q: ["Сколько окружений и человек в команде?", "Есть ли менеджер секретов, который нельзя заменить?"], s: "Провести инвентаризацию, где сейчас лежат .env и у кого есть доступ.", m: "Ноль секретов в мессенджерах и репозиториях через месяц." },
+  "9": { f: "Спроектируй распределение ревью: формула нагрузки с учётом открытых PR, часовых поясов и истории, правила эскалации и метрика time-to-first-review.", q: ["Сколько команд и пересекаются ли они по коду?", "Есть ли обязательные ревьюеры?"], s: "Неделю вручную замерять время до первого ревью по каждому PR.", m: "Медиана time-to-first-review ниже 4 часов." },
+  "10": { f: "Спроектируй запись сессии для воспроизведения бага: что писать (клики, DOM, сеть, storage), как маскировать персональные данные и как проигрывать локально.", q: ["Веб, мобильный веб или SPA на каком фреймворке?", "Какие данные нельзя записывать по политике?"], s: "Записать 10 реальных багов вручную и проверить, хватает ли данных для воспроизведения.", m: "Время воспроизведения бага падает с 30 до 5 минут." },
+  "11": { f: "Спроектируй детектор флаки: статистика по истории CI, группировка причин по логам, карантин и повторный прогон только подозрительных тестов. Опиши пороги и формат отчёта.", q: ["Сколько тестов и какова средняя длительность прогона?", "Какой CI и есть ли история результатов за месяцы?"], s: "Выгрузить 200 последних прогонов и посчитать долю тестов с нестабильным результатом.", m: "Доля флаки ниже 1% и экономия 20% минут CI." },
+  "12": { f: "Спроектируй матрицу «сценарий — тест»: импорт требований, оценка критичности пробелов и отчёт для релизного комитета.", q: ["Требования живут в Jira, Confluence или где-то ещё?", "Сколько сценариев и тестов сейчас?"], s: "Взять один релиз и вручную сопоставить 20 требований с тестами.", m: "Все критичные сценарии релиза имеют автоматический тест." },
+  "13": { f: "Спроектируй визуальные регрессии: стабильные скриншоты, маски динамики, порог различий и группировка по компонентам дизайн-системы.", q: ["Какой фреймворк и есть ли сторибук?", "Сколько страниц и как часто меняется вёрстка?"], s: "Снять 20 скриншотов дважды и посмотреть, сколько ложных срабатываний даёт наивное сравнение.", m: "Ложные срабатывания ниже 10%, регрессии ловятся до релиза." },
+  "14": { f: "Спроектируй генерацию нагрузки из логов: восстановление последовательностей запросов, распределение по эндпоинтам и паузам, экспорт в k6.", q: ["Есть ли логи nginx или трейсы OpenTelemetry?", "Какие пиковые нагрузки ожидаются?"], s: "Восстановить из лога одну пользовательскую сессию и воспроизвести её в k6.", m: "Сценарий воспроизводит пиковый RPS с отклонением 15%." },
+  "15": { f: "Спроектируй проверку доступности в CI: правила WCAG, ведение базлайна без поломки сборки из-за старых нарушений и понятные объяснения исправлений.", q: ["Какие страницы критичны и есть ли требования по ГОСТ или WCAG?", "Кто отвечает за исправления?"], s: "Прогнать axe на пяти ключевых страницах и зафиксировать текущий уровень.", m: "Ноль новых нарушений уровня A в новых PR." },
+  "16": { f: "Спроектируй генератор данных по схеме: связи, реалистичные распределения, маскирование копии прода и воспроизводимость по зерну.", q: ["Какая БД и сколько таблиц?", "Нужны демо-данные для клиентов или только для тестов?"], s: "Сгенерировать данные для трёх связанных таблиц и прогнать сценарий оформления заказа.", m: "Стенд поднимается с нуля за 5 минут без ручных правок." },
+  "17": { f: "Спроектируй ферму устройств: бронирование, удалённый доступ через WebRTC, запись экрана и логов, чек-листы прогонов.", q: ["Сколько устройств и какие модели нужны?", "Нужен ли ADB и отладка или только просмотр?"], s: "Посчитать, сколько часов в месяц команда тратит на ручные прогоны.", m: "Стоимость минуты устройства ниже рынка на 30%." },
+  "18": { f: "Спроектируй триаж багов: поиск дублей, определение компонента и серьёзности, уточняющие вопросы автору и дашборд горящих тем.", q: ["Сколько багов в месяц и в какой системе?", "Кто принимает финальное решение по приоритету?"], s: "Разметить 100 последних багов вручную и проверить, насколько очевидны дубли.", m: "Время до назначения ответственного ниже одного дня." },
+  "19": { f: "Спроектируй хаб контрактов: хранение, проверка обеих сторон, граф интеграций и гейт на деплой. Опиши формат контракта и миграцию с ручных моков.", q: ["Сколько сервисов и есть ли Pact или самописные моки?", "Кто владеет контрактом при конфликте?"], s: "Описать контракт одной интеграции и проверить его на обеих сторонах.", m: "Интеграционные баги ловятся до стенда в 80% случаев." },
+  "20": { f: "Спроектируй оценку готовности релиза: набор сигналов, веса, объяснение вклада и правила блокировки. Дай формат отчёта для стейкхолдеров.", q: ["Какие сигналы уже доступны автоматически?", "Кто утверждает релиз?"], s: "Собрать вручную чек-лист последнего релиза и оценить его по десяти признакам.", m: "Срывы релизов снижаются вдвое за квартал." },
+  "21": { f: "Спроектируй разбивку затрат K8s: сопоставление requests с фактическим потреблением, атрибуция по namespace и командам, рекомендации по снижению.", q: ["Какой облачный провайдер и сколько кластеров?", "Есть ли Prometheus с историей метрик?"], s: "Выгрузить requests и фактические лимиты по десяти крупнейшим namespace.", m: "Снижение счёта на 20% без деградации." },
+  "22": { f: "Спроектируй линтер пайплайнов: статические правила, оценка времени по истории, поиск утечек секретов и генерация патча конфигурации.", q: ["GitHub Actions, GitLab CI или оба?", "Сколько минут в месяц тратится на CI?"], s: "Проанализировать один пайплайн вручную и найти три узких места.", m: "Среднее время пайплайна минус 30%." },
+  "23": { f: "Спроектируй сборку таймлайна инцидента из чата, алертов, деплоев и тикетов, шаблон постмортема и базу повторяющихся причин.", q: ["Где общаются во время инцидента?", "Кто пишет постмортемы и в каком формате?"], s: "Собрать таймлайн одного прошедшего инцидента вручную по переписке.", m: "Постмортем готов за 30 минут после закрытия." },
+  "24": { f: "Спроектируй генератор графика дежурств с ограничениями: часовые пояса, отпуска, ночные, история нагрузки. Опиши алгоритм и метрики справедливости.", q: ["Сколько человек и какие правила оплаты дежурств?", "Требуется ли непрерывное покрытие 24/7?"], s: "Посчитать по прошлому месяцу, сколько ночных смен пришлось на каждого.", m: "Разброс ночных смен между людьми не больше одной." },
+  "25": { f: "Спроектируй детектор расхождений IaC и реального состояния: сравнение ресурсов, поиск ручных правок и оценка риска применения.", q: ["Terraform, Pulumi или ручное управление?", "Сколько ресурсов и как часто они меняются?"], s: "Запустить plan и вручную разобрать десять неожиданных расхождений.", m: "Ноль незапланированных изменений в проде за месяц." },
+  "26": { f: "Спроектируй проверку бэкапов: изолированное восстановление, проверки целостности, замер RTO и RPO, отчёт для аудита.", q: ["Какие БД и где хранятся бэкапы?", "Есть ли требования к RTO по договору?"], s: "Восстановить один бэкап вручную и замерить время.", m: "Восстановление укладывается в целевой RTO с запасом 20%." },
+  "27": { f: "Спроектируй выборочное хранение логов: правила детализации, агрегаты, подъём детализации на время инцидента и совместимость с OpenSearch.", q: ["Сколько ГБ логов в день и сколько стоит хранение?", "Какие запросы к логам самые частые?"], s: "Посчитать, какая доля логов не содержит ошибок и никогда не читается.", m: "Счёт за логи минус 40% без потери разборов." },
+  "28": { f: "Спроектируй защиту деплоя: правила запретных окон, проверка кампаний и инцидентов, подтверждение по роли и журнал блокировок.", q: ["Какие периоды критичны: распродажи, отчётность?", "Кто может подтвердить исключение?"], s: "Составить календарь запретных окон на квартал.", m: "Ноль деплоев в критические окна." },
+  "29": { f: "Спроектируй мониторинг сертификатов и доменов: инвентарь, проверка цепочки, автопродление ACME и эскалация владельцам.", q: ["Сколько доменов и где они зарегистрированы?", "Есть ли уже ACME-клиент?"], s: "Собрать список всех сертификатов и дат истечения.", m: "Ноль истечений и ручных продлений." },
+  "30": { f: "Спроектируй исполняемые runbook: шаги с командами, проверки между шагами, права на опасные действия и журнал для постмортема.", q: ["Какие системы затрагиваются при восстановлении?", "Кто имеет право выполнять опасные шаги?"], s: "Переписать один runbook в виде шагов с проверками.", m: "Время восстановления по runbook минус 30%." },
+  "31": { f: "Спроектируй каталог метрик: формулы, владельцы, источники, история изменений и проверка расхождений между отчётами.", q: ["Сколько метрик и кто их владельцы?", "Где считается аналитика: BI, dbt, скрипты?"], s: "Собрать определения пяти ключевых метрик у трёх команд и сравнить.", m: "Расхождения в отчётах по одной метрике исчезают." },
+  "32": { f: "Спроектируй проверку SQL: анализ плана, отсутствие индексов, декартовы произведения, лимиты и правила под конкретный диалект.", q: ["Какая БД и какие запросы самые тяжёлые?", "Где выполняются запросы: BI, приложение, ad-hoc?"], s: "Найти пять самых дорогих запросов за неделю по логам.", m: "Стоимость тяжёлых запросов минус 30%." },
+  "33": { f: "Спроектируй мониторинг свежести: SLA по таблицам, проверки объёма и дублей, бейдж статуса на дашборде и алерты владельцам.", q: ["Какие таблицы критичны для решений?", "Как часто обновляются витрины?"], s: "Выписать SLA для десяти ключевых таблиц.", m: "Устаревшие данные замечены до решения, а не после." },
+  "34": { f: "Спроектируй загрузку таблиц и автосборку дашборда: очистка типов, выбор разрезов, обновление по расписанию и доступ по ссылке.", q: ["Какие таблицы и как часто загружаются?", "Нужны ли права на отдельные строки?"], s: "Собрать один реальный отчёт из Excel вручную и замерить время.", m: "Отчёт собирается за 10 минут вместо двух часов." },
+  "35": { f: "Спроектируй реестр событий: схема свойств, валидация потока, поиск дублей по смыслу и диаграмма воронки.", q: ["Какие события и сколько их типов?", "Кто утверждает изменения схемы?"], s: "Выгрузить список событий и найти дубли по смыслу.", m: "Ноль событий с неизвестными свойствами в потоке." },
+  "36": { f: "Спроектируй обнаружение аномалий: сезонность, группировка связанных сигналов, объяснение причин и утренний дайджест.", q: ["Какие метрики важны и какая у них сезонность?", "Куда присылать дайджест?"], s: "Неделю вручную фиксировать, какие алерты оказались важными.", m: "Шум алертов минус 70% при сохранении охвата." },
+  "37": { f: "Спроектируй конструктор когорт: выбор события, удержание, выручка, сравнение периодов и сохранение определений.", q: ["Какое событие считать активацией?", "Нужны ли когорты по каналам и тарифам?"], s: "Посчитать удержание одной когорты вручную и сверить с продуктом.", m: "Время на когортный отчёт — минуты, не дни." },
+  "38": { f: "Спроектируй поиск персональных данных: правила по названиям и содержимому, карта потоков, сроки хранения и отчёт для проверки.", q: ["Какие системы обрабатывают данные клиентов?", "Действуют требования 152-ФЗ или GDPR?"], s: "Пройти по пяти ключевым таблицам и отметить поля с персональными данными.", m: "Карта покрывает 100% систем с такими данными." },
+  "39": { f: "Спроектируй разбивку затрат хранилища: атрибуция по пользователям и запросам, топ дорогих отчётов, рекомендации по кэшу и бюджеты.", q: ["Какое хранилище и какой месячный счёт?", "Кто отвечает за дорогие отчёты?"], s: "Выгрузить топ-20 запросов по стоимости.", m: "Затраты на вычисления минус 25%." },
+  "40": { f: "Спроектируй вопросно-ответный анализ: перевод в SQL, словарь метрик, предупреждения о неоднозначности и показ запроса пользователю.", q: ["Какая витрина и какие вопросы задают чаще всего?", "Кто проверяет корректность ответов?"], s: "Собрать 30 реальных вопросов руководителей и перевести их в SQL вручную.", m: "80% вопросов получают корректный ответ без аналитика." },
+  "41": { f: "Спроектируй библиотеку блоков ответа: версии, переменные, проверка ссылок и метрики использования.", q: ["Какая система тикетов и сколько операторов?", "Какие ответы повторяются чаще всего?"], s: "Выгрузить 200 ответов и найти 20 повторяющихся блоков.", m: "Время ответа минус 25% без падения CSAT." },
+  "42": { f: "Спроектируй кластеризацию обращений: эмбеддинги, отделение массовых инцидентов, динамика кластеров и связка с релизами.", q: ["Сколько тикетов в месяц и на каком языке?", "Кто будет разбирать кластеры?"], s: "Кластеризовать 1000 тикетов офлайн и проверить осмысленность.", m: "Массовый инцидент определяется в первый час." },
+  "43": { f: "Спроектируй таймер SLA: календарь поддержки, приоритеты, прогноз риска, эскалация и отчёт по нарушениям.", q: ["Какие SLA в договорах и какой календарь?", "Кто принимает эскалацию?"], s: "Пересчитать вручную SLA по 50 закрытым тикетам и найти нарушения.", m: "Ноль просрочек без предупреждения." },
+  "44": { f: "Спроектируй скоринг оттока: признаки поведения и общения, объяснение риска, очередь на обзвон и связка с CRM.", q: ["Что считается активностью клиента?", "Кто работает с риском оттока?"], s: "Сравнить 20 ушедших и 20 активных клиентов по поведению.", m: "Точность сигнала выше 60% на исторических данных." },
+  "45": { f: "Спроектируй сбор и разметку обратной связи: темы, частотность, цитаты, связка с функциями и недельный дайджест.", q: ["Из каких каналов приходит обратная связь?", "Кто читает дайджест?"], s: "Разметить 100 отзывов вручную и выделить топ-5 тем.", m: "Топ-3 темы попадают в роадмап с цитатами." },
+  "46": { f: "Спроектируй маршрутизацию: определение темы и сложности, поиск нужного человека, учёт занятости и метрика повторных передач.", q: ["Сколько линий поддержки и какие компетенции?", "Как сейчас выбирается ответственный?"], s: "Разметить 50 эскалаций и найти причины неверной маршрутизации.", m: "Повторные передачи ниже 10%." },
+  "47": { f: "Спроектируй автопубликацию статуса: связка с алертами, шаблоны сообщений, подписка клиентов и история доступности.", q: ["Какие компоненты публичны и какие SLA?", "Кто утверждает тексты?"], s: "Написать шаблоны для трёх типов сбоев.", m: "Первое сообщение о сбое выходит за 10 минут." },
+  "48": { f: "Спроектируй анализ базы знаний: темы без статей, статьи без эффекта, очередь написания и проверка устаревших скриншотов.", q: ["Где живёт база знаний?", "Кто пишет статьи?"], s: "Сопоставить 200 обращений со статьями и найти десять пробелов.", m: "Доля обращений с готовой статьёй выше 50%." },
+  "49": { f: "Спроектируй разбор CSAT: связка оценки с диалогом и действиями, причины негатива, сравнение смен и рекомендации.", q: ["Как собирается оценка и какой объём?", "Какие процессы можно менять?"], s: "Разобрать 30 низких оценок вручную и сгруппировать причины.", m: "CSAT плюс 5 пунктов за квартал." },
+  "50": { f: "Спроектируй передачу смены: автосбор открытых задач и обещаний, подтверждение прочтения и история смен.", q: ["Сколько смен и где идёт передача?", "Какие договорённости теряются чаще всего?"], s: "Провести одну передачу по шаблону и сравнить с обычной.", m: "Ноль потерянных обещаний клиентам за месяц." }
+};
+</script>
+<script>window.EXTRAS_B = {
+  "51": { f: "Спроектируй управление промптами: версии, регрессионный набор, сравнение моделей и откат. Опиши схему хранения и проверку качества в CI.", q: ["Сколько промптов в продукте и кто их меняет?", "Есть ли набор эталонных ответов?"], s: "Собрать 30 примеров и зафиксировать текущее качество промпта.", m: "Деградация ловится до релиза в 90% случаев." },
+  "52": { f: "Спроектируй контроль затрат: лимиты по проектам и функциям, учёт токенов, блокировка аномалий и рекомендации по моделям.", q: ["Какие модели и какой месячный бюджет?", "Кто отвечает за всплески?"], s: "Разложить текущий счёт по функциям продукта.", m: "Стоимость запроса минус 30% без потери качества." },
+  "53": { f: "Спроектируй измерение качества: наборы задач, критерии оценки, авто- и ручная разметка, сравнение версий и отчёт с провалами.", q: ["Что считается хорошим ответом в вашем продукте?", "Сколько примеров готовы размечать?"], s: "Составить 50 эталонных задач и оценить текущую версию вручную.", m: "Оценка качества повторяема с расхождением ниже 10%." },
+  "54": { f: "Спроектируй извлечение полей: схема, OCR, отметка низкой уверенности, очередь проверки и экспорт в 1С или JSON.", q: ["Какие типы документов и сколько их в месяц?", "Куда должны попадать данные?"], s: "Разметить 50 документов и замерить точность текущего решения.", m: "Точность извлечения полей выше 95% после проверки." },
+  "55": { f: "Спроектируй обработку встреч: выделение решений и задач, привязка к людям и проектам, черновики на подтверждение и связь с записью.", q: ["Где ведутся задачи и есть ли расшифровки?", "Кто подтверждает задачи?"], s: "Взять три записи встреч и вручную выписать задачи.", m: "80% задач из встреч попадают в трекер в тот же день." },
+  "56": { f: "Спроектируй защиту агентов: политики на действия, подтверждение опасных операций, полный журнал шагов и разбор сессий.", q: ["К каким системам имеет доступ агент?", "Какие действия требуют человека?"], s: "Составить список опасных действий и правила их блокировки.", m: "Ноль необратимых действий без подтверждения." },
+  "57": { f: "Спроектируй трассировку RAG: найденные и отброшенные фрагменты, качество ответа, сравнение стратегий разбиения и контрольные вопросы.", q: ["Какие документы и какой объём?", "Что чаще ломается: поиск или формулировка?"], s: "Прогнать 20 вопросов и вручную отметить, где потерялся ответ.", m: "Доля ответов с опорой на источник выше 90%." },
+  "58": { f: "Спроектируй очередь проверки: сортировка по уверенности и риску, распределение нагрузки, метрики исправлений и обучение на правках.", q: ["Сколько проверок в день и кто проверяет?", "Какова цена ошибки?"], s: "Замерить, какая доля ответов ИИ требует правки.", m: "Проверяется только 20% ответов, качество не падает." },
+  "59": { f: "Спроектируй маршрутизацию моделей: классификация сложности, кэш, фолбэк и A/B качества. Дай правила выбора модели и метрики.", q: ["Какие модели используются и какова цена запроса?", "Что важнее: цена или задержка?"], s: "Сравнить ответы дешёвой и дорогой модели на 50 реальных запросах.", m: "Стоимость минус 40% при деградации качества ниже 3%." },
+  "60": { f: "Спроектируй синтетических пользователей: сценарии с целями, запись шагов, отчёт о тупиках и повторный прогон после правок.", q: ["Какие сценарии критичны для продукта?", "Кто разбирает отчёты?"], s: "Прогнать один сценарий вручную и записать, где пользователь застревает.", m: "Находится пять проблем интерфейса до релиза." },
+  "61": { f: "Спроектируй анализ CVE: граф зависимостей, достижимость уязвимого кода, приоритет и план обновления по сервисам.", q: ["Сколько сервисов и какой менеджер зависимостей?", "Кто отвечает за обновления?"], s: "Взять одну свежую CVE и вручную найти затронутые сервисы.", m: "Критичные CVE закрываются за 7 дней." },
+  "62": { f: "Спроектируй поиск секретов: сканирование кода и истории, проверка активности ключа, приоритет и инструкция по отзыву.", q: ["Сколько репозиториев и какие облака?", "Есть ли процесс ротации ключей?"], s: "Прогнать скан по пяти репозиториям и проверить находки.", m: "Ноль активных секретов в истории git." },
+  "63": { f: "Спроектируй ревью доступов: свод прав из систем, подсказки об избыточности, процесс подтверждения и доказательства для аудита.", q: ["Какие системы и сколько сотрудников?", "Как часто требуется ревью?"], s: "Собрать права одного отдела вручную и найти лишние.", m: "Избыточные доступы минус 50% за квартал." },
+  "64": { f: "Спроектируй генерацию SBOM: форматы CycloneDX и SPDX, проверка лицензий, отчёт под заказчика и обновление на релизе.", q: ["Кто заказчик и какие требования к формату?", "Как собирается сборка?"], s: "Собрать SBOM одного продукта стандартным инструментом.", m: "Отчёт готов за день вместо недели." },
+  "65": { f: "Спроектируй учебную кампанию: шаблоны писем, статистика по отделам, обучающий экран и отчёт без персональных данных.", q: ["Сколько сотрудников и какие согласования нужны?", "Кто проводит обучение?"], s: "Согласовать правила кампании с руководителем и юристом.", m: "Доля переходов снижается вдвое за две кампании." },
+  "66": { f: "Спроектируй комплект политик: опрос о процессах, генерация черновиков, чек-листы внедрения и обновления при изменении требований.", q: ["Какие данные и системы обрабатываются?", "Кто будет согласовывать документы?"], s: "Пройти опрос и сравнить черновик с текущими документами.", m: "Комплект готов к согласованию за неделю." },
+  "67": { f: "Спроектируй коммуникации при инциденте: шаблоны по типам, чек-лист фактов и сроков, журнал и роли.", q: ["Какие сроки уведомления обязательны?", "Кто утверждает сообщения?"], s: "Написать шаблоны для утечки, сбоя и потери данных.", m: "Первое сообщение клиентам за 30 минут." },
+  "68": { f: "Спроектируй оценку подрядчика: опрос с ветвлением, публичные сигналы, оценка риска и условия договора.", q: ["Сколько подрядчиков и какие категории риска?", "Кто принимает решение о сотрудничестве?"], s: "Провести оценку одного текущего подрядчика вручную.", m: "Оценка занимает день вместо недели." },
+  "69": { f: "Спроектируй сужение прав: анализ использования, проект политики, проверка сценариев и откат изменений.", q: ["Какое облако и сколько ролей?", "Есть ли песочница для проверки?"], s: "Сравнить выданные и использованные права за месяц.", m: "Избыточные права минус 40% без инцидентов." },
+  "70": { f: "Спроектируй удаление по срокам: политики по типам данных, поиск просроченного, удаление с подтверждением и журнал экономии.", q: ["Какие сроки хранения установлены?", "Кто утверждает удаление?"], s: "Найти таблицы без описанного срока хранения.", m: "Просроченных данных нет по итогам проверки." },
+  "71": { f: "Спроектируй проверку требований: критерии приёмки, противоречия, крайние случаи и список уточняющих вопросов.", q: ["В каком виде пишутся задачи?", "Кто отвечает на уточнения?"], s: "Прогнать пять последних задач через чек-лист полноты.", m: "Доля задач, возвращённых на доработку, минус 30%." },
+  "72": { f: "Спроектируй калибровку оценок: сравнение план и факт по типам задач, поправочные коэффициенты и прогноз сроков.", q: ["Какие типы задач и как они оцениваются?", "Нужна точность по людям или только по команде?"], s: "Выгрузить оценки и факты за квартал и посчитать отклонение.", m: "Отклонение оценок ниже 20%." },
+  "73": { f: "Спроектируй расчёт стоимости встреч: ставки, длительность, показ в приглашении и сводка по отделам.", q: ["Есть ли данные о ставках?", "Показывать стоимость всем или только организатору?"], s: "Посчитать стоимость десяти самых частых встреч.", m: "Суммарные часы встреч минус 15%." },
+  "74": { f: "Спроектируй проверку роадмапа: загрузка команд, зависимости, прогноз срыва и сверка с обещаниями клиентам.", q: ["Сколько команд и как ведётся план?", "Какие обещания уже даны клиентам?"], s: "Сопоставить план на квартал с ёмкостью команд.", m: "Срывов сроков вдвое меньше." },
+  "75": { f: "Спроектируй журнал решений: шаблон ADR, поиск по контексту, статусы и пересмотр устаревших решений.", q: ["Где сейчас фиксируются решения?", "Кто утверждает архитектурные решения?"], s: "Записать три последних решения по шаблону.", m: "Ответ на вопрос «почему так» находится за 2 минуты." },
+  "76": { f: "Спроектируй контроль объёма: diff описания, оценка прироста, история изменений и предупреждение тимлиду.", q: ["Как часто меняются требования после старта?", "Кто согласует расширение объёма?"], s: "Сравнить исходные и текущие описания пяти задач.", m: "Незапланированный объём минус 30%." },
+  "77": { f: "Спроектируй граф зависимостей задач: влияние задержки, список договорённостей на неделю и история срывов.", q: ["Сколько команд участвует в программе?", "Как сейчас фиксируются зависимости?"], s: "Построить граф зависимостей текущего релиза вручную.", m: "Блокеры выявляются за две недели до срока." },
+  "78": { f: "Спроектируй разметку обратной связи: темы, сегменты, эмоции, поиск цитат и экспорт в роадмап.", q: ["Какие каналы и сколько отзывов в месяц?", "Какие сегменты важны?"], s: "Разметить 200 отзывов и проверить устойчивость тем.", m: "Ответ на вопрос «сколько просят фичу» за минуту." },
+  "79": { f: "Спроектируй чек-листы запуска: шаблоны по типу релиза, ответственные, блокировка без критичных пунктов и история.", q: ["Какие этапы запуска обязательны?", "Кто может снять блокировку?"], s: "Собрать чек-лист последнего запуска и найти пропущенное.", m: "Ноль запусков без мониторинга и обучения поддержки." },
+  "80": { f: "Спроектируй анализ ретро: база проблем и действий, проверка выполнения, повторяющиеся причины и динамика.", q: ["Как проводятся ретро и где хранятся итоги?", "Кто следит за действиями?"], s: "Собрать итоги пяти ретро и найти повторяющиеся темы.", m: "70% действий доводится до конца." },
+  "81": { f: "Спроектируй контроль актуальности: связка страниц с кодом, оценка устаревания, задачи авторам и статистика чтения.", q: ["Где документация и как связана с кодом?", "Кто владелец страниц?"], s: "Найти десять страниц, менявшихся больше года назад.", m: "Устаревшие страницы обновляются за две недели." },
+  "82": { f: "Спроектируй план онбординга: шаги по роли, первые задачи, отметки прогресса и сбор проблем.", q: ["Какова длительность онбординга сейчас?", "Кто наставник и как учитывается его время?"], s: "Расписать первые две недели для одной роли.", m: "Первый самостоятельный PR за 5 дней." },
+  "83": { f: "Спроектируй тур по коду: порядок файлов, пояснения, ссылки на строки и обновление при изменениях.", q: ["Для какого сервиса нужен тур?", "Кто будет поддерживать пояснения?"], s: "Провести тур по одному модулю вручную и записать шаги.", m: "Новый разработчик выходит в код за 2 дня." },
+  "84": { f: "Спроектируй ответы по вики: поиск с цитатами, отказ без ответа, очередь пробелов и права доступа.", q: ["Какая вики и какой объём?", "Какие разделы закрыты?"], s: "Проверить 30 вопросов вручную: находится ли ответ в вики.", m: "60% вопросов закрываются без обращения к коллеге." },
+  "85": { f: "Спроектируй обновление скриншотов: поиск в документах, сверка с интерфейсом, пересъёмка по сценарию и отметка изменений.", q: ["Сколько скриншотов и как часто меняется интерфейс?", "Кто утверждает новые кадры?"], s: "Найти пять устаревших скриншотов вручную.", m: "Устаревших скриншотов нет по итогам месяца." },
+  "86": { f: "Спроектируй глоссарий: термины, синонимы, проверка текстов на расхождения и ссылки из документов.", q: ["Какие термины вызывают путаницу?", "Где публиковать глоссарий?"], s: "Собрать 30 терминов из документации и чатов.", m: "Расхождения в терминах ловятся автоматически." },
+  "87": { f: "Спроектируй микрокарточки: темы по роли, сложность, проверка знаний и отчёт по усвоению.", q: ["Какие темы обязательны?", "Сколько времени готовы выделять?"], s: "Сделать 20 карточек по одной теме и проверить на коллеге.", m: "70% сотрудников проходят недельную норму." },
+  "88": { f: "Спроектируй наборы для собеседований: банк задач, оценочные листы, выбор под уровень и отчёт по качеству вопросов.", q: ["Какие уровни и стек?", "Сколько интервьюеров?"], s: "Собрать один комплект на middle-разработчика.", m: "Оценки кандидатов сравнимы между интервьюерами." },
+  "89": { f: "Спроектируй библиотеку разборов: поиск по причинам и сервисам, повторяющиеся сценарии, контроль действий.", q: ["Сколько инцидентов в квартал?", "Где хранятся разборы?"], s: "Проиндексировать 20 последних постмортемов.", m: "Повторных инцидентов по той же причине вдвое меньше." },
+  "90": { f: "Спроектируй генерацию примеров API из тестов: извлечение запросов и ответов, вставка в документацию и проверка актуальности.", q: ["Какие тесты и какой формат документации?", "Кто отвечает за примеры?"], s: "Вытащить примеры из пяти интеграционных тестов вручную.", m: "Устаревших примеров в документации нет." },
+  "91": { f: "Спроектируй учёт техники: карточка устройства, привязка к сотруднику, чек-лист выдачи и возврата, история.", q: ["Сколько устройств и сотрудников?", "Кто ведёт учёт сейчас?"], s: "Провести инвентаризацию одного отдела.", m: "Расхождение учёта с фактом ниже 2%." },
+  "92": { f: "Спроектируй аудит подписок: сбор из счетов и SSO, активность сотрудников, прогноз продлений и отчёт экономии.", q: ["Сколько сервисов и какой бюджет?", "Есть ли SSO-логи?"], s: "Выписать все подписки и суммы за год.", m: "Неиспользуемые подписки отключены до продления." },
+  "93": { f: "Спроектируй расчёт оплаты дежурств: импорт графика, коэффициенты, ночные и выходные, экспорт для бухгалтерии.", q: ["Какие правила оплаты действуют?", "Как учитываются вызовы?"], s: "Пересчитать один месяц вручную и сверить с зарплатой.", m: "Расчёт совпадает с бухгалтерией без правок." },
+  "94": { f: "Спроектируй заявку на технику: обоснование, согласование по сумме, статусы и метрики сроков.", q: ["Кто согласует и какие лимиты?", "Сколько заявок в месяц?"], s: "Замерить текущий срок от заявки до выдачи.", m: "Срок выдачи минус 30%." },
+  "95": { f: "Спроектируй сверку счёта с договором: извлечение условий, проверка ставок и сумм, поиск расхождений.", q: ["Сколько счетов в месяц?", "Какие типы договоров?"], s: "Сверить пять счетов вручную и найти расхождения.", m: "Расхождения находятся до оплаты в 95% случаев." },
+  "96": { f: "Спроектируй каталог внутренних инструментов: карточки, владельцы, статус, доступ и запросы на новое.", q: ["Сколько инструментов уже есть?", "Кто поддерживает каталог?"], s: "Собрать список из 20 инструментов и их владельцев.", m: "Дубликаты инструментов не появляются." },
+  "97": { f: "Спроектируй поиск теневых сервисов: анализ DNS и SSO, оценка риска данных, владельцы и процесс легализации.", q: ["Есть ли DNS-логи и SSO?", "Какие данные нельзя выносить?"], s: "Проанализировать неделю DNS-запросов и найти незнакомые домены.", m: "Несогласованных сервисов с данными клиентов нет." },
+  "98": { f: "Спроектируй планировщик: пересечение рабочих окон, праздники, пометка неудобных слотов и ротация времени.", q: ["Сколько часовых поясов?", "Есть ли фиксированные часы доступности?"], s: "Собрать рабочие окна команды и найти пересечения.", m: "Ночных встреч вдвое меньше." },
+  "99": { f: "Спроектируй онбординг подрядчика: доступы с TTL, документы, чек-лист и автоотзыв по окончании.", q: ["Сколько подрядчиков и какие системы?", "Кто выдаёт доступы?"], s: "Составить матрицу доступов для одного подрядчика.", m: "Доступы отзываются в день окончания договора." },
+  "100": { f: "Спроектируй бюджет IT: статьи, план и факт, прогноз до конца года, разбивка по сервисам и алерты перерасхода.", q: ["Какие статьи и кто владелец бюджета?", "Откуда брать фактические расходы?"], s: "Свести план и факт за квартал вручную.", m: "Перерасход виден за месяц до закрытия." }
+};
+</script>
 <script>(function () {
   "use strict";
 
   var ideas = window.IDEAS || [];
   var categories = window.CATEGORIES || [];
+  var extras = Object.assign({}, window.EXTRAS_A || {}, window.EXTRAS_B || {});
   var catById = {};
   categories.forEach(function (c) { catById[c.id] = c; });
 
-  var state = { q: "", cat: "", cx: "all", sort: "id", favOnly: false, favs: loadFavs() };
+  var state = {
+    q: "", cat: "", cx: "all", sort: "id", favOnly: false,
+    favs: loadFavs(), tab: "idea"
+  };
   var currentId = null;
   var lastFocus = null;
   var closeTimer = null;
@@ -1634,6 +1913,8 @@ window.IDEAS = [
   var drawerBody = $("drawer-body");
   var drawerId = $("drawer-id");
   var scrim = $("scrim");
+  var tabIdea = $("tab-idea");
+  var tabPrompt = $("tab-prompt");
 
   var CX_LABEL = { S: "простая", M: "средняя", L: "сложная" };
   var CX_ORDER = { S: 0, M: 1, L: 2 };
@@ -1662,6 +1943,33 @@ window.IDEAS = [
 
   function pad(n) { return String(n).padStart(3, "0"); }
 
+  function promptFor(idea) {
+    var x = extras[idea.id] || {
+      f: "Опиши план проверки спроса и MVP на 4 недели.",
+      q: ["Какой у вас контекст и ограничения?", "Что уже есть из инструментов?"]
+    };
+    return [
+      "Ты — продакт-инженер и техлид с опытом запуска B2B-инструментов для IT-команд. Помоги превратить идею в рабочий MVP, а не в общие советы.",
+      "",
+      "ПРОДУКТ",
+      "«" + idea.title + "» — " + idea.tagline + ".",
+      "Проблема: " + idea.desc,
+      "Пользователи: " + idea.who + ".",
+      "Функции MVP: " + idea.features.join("; ") + ".",
+      "Ограничения: MVP за " + idea.mvp + ", стек: " + idea.stack + ".",
+      "Монетизация (гипотеза): " + idea.money + ".",
+      "",
+      "ЗАДАЧА",
+      x.f,
+      "",
+      "КАК ОТВЕТИТЬ",
+      "1. Сначала задай мне 3 уточняющих вопроса, чтобы решение подошло под мой контекст. Важные для этой задачи: " + x.q[0] + " " + x.q[1],
+      "2. Затем сразу предложи решение на разумных допущениях — перечисли их явно и не жди моих ответов.",
+      "3. Структура ответа: цель MVP, пользовательские сценарии, объём работ по неделям, схема данных, API или экраны, риски и что в MVP не входит.",
+      "4. Без общих слов и маркетинга: числа, таблицы, примеры запросов и экранов там, где это уместно."
+    ].join("\n");
+  }
+
   function matches(idea) {
     if (state.cat && idea.cat !== state.cat) return false;
     if (state.cx !== "all" && idea.c !== state.cx) return false;
@@ -1669,9 +1977,11 @@ window.IDEAS = [
     var q = state.q.trim().toLowerCase();
     if (!q) return true;
     var cat = catById[idea.cat];
+    var x = extras[idea.id];
     var hay = [
       idea.title, idea.tagline, idea.desc, idea.stack, idea.who,
-      cat ? cat.name : ""
+      cat ? cat.name : "",
+      x ? x.f : "", x ? x.s : ""
     ].concat(idea.features).join(" ").toLowerCase();
     return q.split(/\s+/).every(function (word) { return hay.indexOf(word) !== -1; });
   }
@@ -1702,6 +2012,7 @@ window.IDEAS = [
           '<span class="badge badge--' + idea.c + '">' + idea.c + '</span>' +
           '<span>MVP ' + esc(idea.mvp) + '</span>' +
           (state.favs.has(idea.id) ? '<span class="card__star" title="В избранном">★</span>' : "") +
+          '<span class="card__prompt">промпт</span>' +
         '</div>' +
       '</article>'
     );
@@ -1743,8 +2054,20 @@ window.IDEAS = [
     return ideas.filter(function (i) { return i.id === id; })[0] || null;
   }
 
+  function setTab(tab) {
+    state.tab = tab;
+    var isIdea = tab === "idea";
+    tabIdea.setAttribute("aria-selected", isIdea ? "true" : "false");
+    tabPrompt.setAttribute("aria-selected", isIdea ? "false" : "true");
+    var paneIdea = $("pane-idea");
+    var panePrompt = $("pane-prompt");
+    if (paneIdea) paneIdea.hidden = !isIdea;
+    if (panePrompt) panePrompt.hidden = isIdea;
+  }
+
   function paintDrawer(idea, list) {
     var cat = catById[idea.cat];
+    var x = extras[idea.id] || {};
     var fav = state.favs.has(idea.id);
     drawerId.textContent = "№ " + pad(idea.id) + " / 100";
     drawer.style.setProperty("--c", cat.color);
@@ -1756,26 +2079,43 @@ window.IDEAS = [
     var idx = list.findIndex(function (i) { return i.id === idea.id; });
     var prev = idx > 0 ? list[idx - 1] : list[list.length - 1];
     var next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : list[0];
+    var prompt = promptFor(idea);
 
     drawerBody.innerHTML =
-      '<div class="drawer__cat" style="--c:' + cat.color + '"><i aria-hidden="true"></i>' + esc(cat.name) + '</div>' +
-      '<h2 id="drawer-title">' + esc(idea.title) + '</h2>' +
-      '<p class="drawer__tagline">' + esc(idea.tagline) + '</p>' +
-      '<p class="drawer__desc">' + esc(idea.desc) + '</p>' +
-      '<h3>Что делает</h3>' +
-      '<ul class="features">' + idea.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul>' +
-      '<h3>Параметры</h3>' +
-      '<dl class="meta">' +
-        '<div><dt>Кому</dt><dd>' + esc(idea.who) + '</dd></div>' +
-        '<div><dt>Стек</dt><dd>' + esc(idea.stack) + '</dd></div>' +
-        '<div><dt>MVP</dt><dd>' + esc(idea.mvp) + '</dd></div>' +
-        '<div><dt>Сложность</dt><dd>' + idea.c + ' — ' + CX_LABEL[idea.c] + '</dd></div>' +
-        '<div><dt>Монетизация</dt><dd>' + esc(idea.money) + '</dd></div>' +
-      '</dl>' +
-      '<div class="drawer__actions">' +
-        '<button class="ctl-btn ctl-btn--accent" type="button" id="drawer-fav">' +
-          (fav ? "В избранном" : "В избранное") + '</button>' +
-        '<button class="ctl-btn" type="button" id="drawer-copy">Скопировать идею</button>' +
+      '<div id="pane-idea" role="tabpanel" aria-labelledby="tab-idea">' +
+        '<div class="drawer__cat" style="--c:' + cat.color + '"><i aria-hidden="true"></i>' + esc(cat.name) + '</div>' +
+        '<h2 id="drawer-title">' + esc(idea.title) + '</h2>' +
+        '<p class="drawer__tagline">' + esc(idea.tagline) + '</p>' +
+        '<p class="drawer__desc">' + esc(idea.desc) + '</p>' +
+        '<h3>Что делает</h3>' +
+        '<ul class="features">' + idea.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul>' +
+        (x.s ? '<div class="callout"><b>Первый шаг</b>' + esc(x.s) + '</div>' : "") +
+        (x.m ? '<div class="callout callout--metric"><b>Метрика успеха</b>' + esc(x.m) + '</div>' : "") +
+        '<dl class="meta">' +
+          '<div><dt>Кому</dt><dd>' + esc(idea.who) + '</dd></div>' +
+          '<div><dt>Стек</dt><dd>' + esc(idea.stack) + '</dd></div>' +
+          '<div><dt>MVP</dt><dd>' + esc(idea.mvp) + '</dd></div>' +
+          '<div><dt>Сложность</dt><dd>' + idea.c + ' — ' + CX_LABEL[idea.c] + '</dd></div>' +
+          '<div><dt>Монетизация</dt><dd>' + esc(idea.money) + '</dd></div>' +
+        '</dl>' +
+        '<div class="drawer__actions">' +
+          '<button class="ctl-btn ctl-btn--accent" type="button" id="drawer-fav">' +
+            (fav ? "В избранном" : "В избранное") + '</button>' +
+          '<button class="ctl-btn ctl-btn--violet" type="button" id="go-prompt">Промпт для нейросети</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="pane-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>' +
+        '<p class="prompt__lead">Готовый промпт под эту задачу. Скопируйте целиком в ChatGPT, Claude, GigaChat или другую модель.</p>' +
+        '<div class="prompt__top">' +
+          '<span class="prompt__count">' + prompt.length + ' символов</span>' +
+          '<button class="ctl-btn ctl-btn--violet" type="button" id="copy-prompt">Скопировать промпт</button>' +
+        '</div>' +
+        '<pre class="prompt" id="prompt-text">' + esc(prompt) + '</pre>' +
+        '<p class="prompt__hint">Модель сначала задаст <b>3 уточняющих вопроса</b> — ответьте на них или попросите продолжить на допущениях. Если ответ получился общим, добавьте в конец: «Дай примеры кода и схемы, а не описание».</p>' +
+        '<div class="drawer__actions">' +
+          '<button class="ctl-btn" type="button" id="copy-prompt-2">Скопировать ещё раз</button>' +
+          '<button class="ctl-btn" type="button" id="compiled">Скачать .md</button>' +
+        '</div>' +
       '</div>' +
       '<div class="drawer__nav">' +
         '<button type="button" id="prev" aria-label="Предыдущая идея">← ' + esc(prev.title) + '</button>' +
@@ -1783,20 +2123,42 @@ window.IDEAS = [
       '</div>';
 
     $("drawer-fav").addEventListener("click", function () { toggleFav(idea.id); });
-    $("drawer-copy").addEventListener("click", function () { copyIdea(idea); });
+    $("go-prompt").addEventListener("click", function () {
+      setTab("prompt");
+      drawerBody.scrollTop = 0;
+      $("copy-prompt").focus();
+    });
+    $("copy-prompt").addEventListener("click", function () { copyPrompt(idea, prompt, this); });
+    $("copy-prompt-2").addEventListener("click", function () { copyPrompt(idea, prompt, this); });
+    $("compiled").addEventListener("click", function () { downloadPrompt(idea, prompt); });
     $("prev").addEventListener("click", function () { openIdea(prev.id); });
     $("next").addEventListener("click", function () { openIdea(next.id); });
+
+    setTab(state.tab);
   }
 
-  function copyIdea(idea) {
-    var text = idea.title + " — " + idea.tagline + "\n\n" + idea.desc + "\n\nФункции:\n- " +
-      idea.features.join("\n- ") + "\n\nКому: " + idea.who + "\nСтек: " + idea.stack +
-      "\nMVP: " + idea.mvp + "\nСложность: " + idea.c + "\nМонетизация: " + idea.money;
-    var btn = $("drawer-copy");
-    var done = function () {
+  function copyPrompt(idea, prompt, btn) {
+    var label = btn.textContent;
+    copyText(prompt, function () {
       btn.textContent = "Скопировано";
-      window.setTimeout(function () { btn.textContent = "Скопировать идею"; }, 1600);
-    };
+      window.setTimeout(function () { btn.textContent = label; }, 1600);
+    });
+  }
+
+  function downloadPrompt(idea, prompt) {
+    var text = "# " + idea.title + "\n\n" + prompt + "\n";
+    var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "prompt-" + pad(idea.id) + ".md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function copyText(text, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else {
@@ -1827,6 +2189,7 @@ window.IDEAS = [
     if (!idea) return;
     if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
     currentId = id;
+    state.tab = "idea";
     if (!lastFocus) lastFocus = document.activeElement;
     paintDrawer(idea, visible());
     scrim.hidden = false;
@@ -1916,6 +2279,19 @@ window.IDEAS = [
 
   $("close").addEventListener("click", closeDrawer);
   scrim.addEventListener("click", closeDrawer);
+
+  tabIdea.addEventListener("click", function () { setTab("idea"); });
+  tabPrompt.addEventListener("click", function () {
+    setTab("prompt");
+    drawerBody.scrollTop = 0;
+  });
+
+  tabIdea.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); setTab("prompt"); tabPrompt.focus(); }
+  });
+  tabPrompt.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); setTab("idea"); tabIdea.focus(); }
+  });
 
   document.addEventListener("keydown", function (e) {
     var tag = (e.target.tagName || "").toLowerCase();

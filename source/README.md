@@ -1,20 +1,18 @@
-# 100 идей продуктов для IT
-
-Статический одностраничный каталог: карточки идей, поиск, фильтры по 10 направлениям, избранное в localStorage.
-
-## Файлы
+# Исходники каталога
 
 - `index.html` — разметка страницы (точка входа)
-- `style.css` — оформление и адаптив
+- `style.css` — оформление, адаптив, вкладки карточки
 - `data.js` — массив `IDEAS` (100 идей) и `CATEGORIES`
-- `app.js` — рендер, фильтры, карточка идеи, избранное
-- `../100-idej-dlya-it.html` — собранный одностраничный экспорт для раздачи
+- `extras-a.js` — конкретика и промпты для идей 1–50
+- `extras-b.js` — конкретика и промпты для идей 51–100
+- `app.js` — рендер, фильтры, карточка, вкладка промпта, избранное
+- `../index.html` — собранный одностраничный экспорт
 
 ## Сборка и проверка
 
-```text
-multitool-node --skill websites site.cjs bundle ideas/index.html 100-idej-dlya-it.html
-multitool-node --skill websites site.cjs check 100-idej-dlya-it.html
+```bash
+multitool-node --skill websites site.cjs bundle source/index.html index.html
+multitool-node --skill websites site.cjs check index.html
 ```
 
 Правки вносятся в исходники, затем экспорт пересобирается той же командой.
